@@ -10,6 +10,26 @@ abstract class XUtils {
     return mediaQueryData.size;
   }
 
+  static TextDirection getTextDirection(BuildContext context) {
+    return Directionality.maybeOf(context) ?? TextDirection.ltr;
+  }
+
+  static bool isLTR(BuildContext context) {
+    return getTextDirection(context) == TextDirection.ltr;
+  }
+
+  static bool isRTL(BuildContext context) {
+    return getTextDirection(context) == TextDirection.rtl;
+  }
+
+  static EdgeInsets getPadding(BuildContext context) {
+    final MediaQueryData? mediaQueryData = MediaQuery.maybeOf(context);
+    if (mediaQueryData == null) {
+      return const EdgeInsets.all(0);
+    }
+    return mediaQueryData.padding;
+  }
+
   static void showBanner(BuildContext context, String message, Color color) {
     final ScaffoldMessengerState? scaffoldMessenger = ScaffoldMessenger.maybeOf(
       context,
