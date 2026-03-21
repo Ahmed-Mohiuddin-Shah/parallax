@@ -1,157 +1,108 @@
-// import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nb_utils/nb_utils.dart' show navigatorKey;
+import 'package:parallax/presentation/screens/collection_library_screen.dart';
+import 'package:parallax/presentation/screens/collection_music_screen.dart';
+import 'package:parallax/presentation/screens/marketplace_screen.dart';
+import 'package:parallax/presentation/screens/mini_player_screen.dart';
+import 'package:parallax/presentation/screens/now_playing_screen.dart';
 import 'package:parallax/presentation/screens/quickplay_screen_widget.dart';
+import 'package:parallax/presentation/screens/settings_screen.dart';
+import 'package:parallax/presentation/screens/social_screen.dart';
+import 'package:parallax/presentation/shell/parallax_shell.dart';
 import 'package:parallax/routes/app_routes.dart';
 
-// import 'app_routes.dart';
-// GoRouter configuration
+final GlobalKey<NavigatorState> _parallaxShellNavigatorKey = GlobalKey<NavigatorState>(
+  debugLabel: 'parallaxShell',
+);
+
 final router = GoRouter(
   navigatorKey: navigatorKey,
+  initialLocation: AppRoutes.quickPlay,
   routes: [
-    GoRoute(path: "/", builder: (context, state) => const QuickPlayScreenWidget()),
-    // GoRoute(path: '/', builder: (context, state) => const SplashScreenWidget()),
-    // StatefulShellRoute.indexedStack(
-    //   branches: [
-    //     StatefulShellBranch(
-    //       routes: <RouteBase>[
-    //         GoRoute(
-    //           path: AppRoutes.home,
-    //           pageBuilder: (context, state) =>
-    //               MaterialPage(child: HomeScreenWidget()),
-    //         ),
-    //       ],
-    //     ),
-    //     StatefulShellBranch(
-    //       routes: <RouteBase>[
-    //         GoRoute(
-    //           path: AppRoutes.allGames,
-    //           pageBuilder: (context, state) =>
-    //               MaterialPage(child: AllGamesScreenWidget()),
-    //         ),
-    //       ],
-    //     ),
-    //   ],
-    //   builder: (context, state, navigationShell) =>
-    //       ScaffoldWithNavbarStateWidget(navigationShell: navigationShell),
-    // ),
-    // GoRoute(
-    //   path: AppRoutes.addGame,
-    //   pageBuilder: (context, state) =>
-    //       MaterialPage(child: AddGameScreenWidget()),
-    // ),
-    // GoRoute(
-    //   path: AppRoutes.videoPlayer,
-    //   pageBuilder: (context, state) {
-    //     final extra = state.extra;
-    //     final String videoUrl;
-    //     final String? taskId;
-    //     if (extra is Map<String, dynamic>) {
-    //       videoUrl = extra['videoUrl'] as String;
-    //       taskId = extra['taskId'] as String?;
-    //     } else {
-    //       videoUrl = extra as String;
-    //       taskId = null;
-    //     }
-    //     return MaterialPage(
-    //       child: VideoPlayerScreenWidget(videoUrl: videoUrl, taskId: taskId),
-    //     );
-    //   },
-    // ),
-    // GoRoute(
-    //   path: AppRoutes.analytics,
-    //   pageBuilder: (context, state) {
-    //     final extra = state.extra;
-    //     final String? taskId;
-    //     final String? videoUrl;
-    //     final String? taskName;
-    //     if (extra is Map<String, dynamic>) {
-    //       taskId = extra['taskId'] as String?;
-    //       videoUrl = extra['videoUrl'] as String?;
-    //       taskName = extra['taskName'] as String?;
-    //     } else {
-    //       taskId = extra as String?;
-    //       videoUrl = null;
-    //       taskName = null;
-    //     }
-    //     return MaterialPage(child: AnalyticsScreenWidget(taskId: taskId, videoUrl: videoUrl, taskName: taskName));
-    //   },
-    // ),
-    // GoRoute(
-    //   path: AppRoutes.courtAnalysis,
-    //   pageBuilder: (context, state) {
-    //     final extra = state.extra;
-    //     final String? taskId;
-    //     final String? videoUrl;
-    //     final String? taskName;
-    //     if (extra is Map<String, dynamic>) {
-    //       taskId = extra['taskId'] as String?;
-    //       videoUrl = extra['videoUrl'] as String?;
-    //       taskName = extra['taskName'] as String?;
-    //     } else {
-    //       taskId = extra as String?;
-    //       videoUrl = null;
-    //       taskName = null;
-    //     }
-    //     return MaterialPage(child: CourtAnalysisScreenWidget(taskId: taskId, videoUrl: videoUrl, taskName: taskName));
-    //   },
-    // ),
-    // GoRoute(
-    //   path: AppRoutes.shotAnalysis,
-    //   pageBuilder: (context, state) {
-    //     final extra = state.extra;
-    //     final String? taskId;
-    //     final String? videoUrl;
-    //     final String? taskName;
-    //     if (extra is Map<String, dynamic>) {
-    //       taskId = extra['taskId'] as String?;
-    //       videoUrl = extra['videoUrl'] as String?;
-    //       taskName = extra['taskName'] as String?;
-    //     } else {
-    //       taskId = extra as String?;
-    //       videoUrl = null;
-    //       taskName = null;
-    //     }
-    //     return MaterialPage(child: ShotAnalysisScreenWidget(taskId: taskId, videoUrl: videoUrl, taskName: taskName));
-    //   },
-    // ),
-    // GoRoute(
-    //   path: AppRoutes.courtReference,
-    //   pageBuilder: (context, state) {
-    //     final extra = state.extra;
-    //     final String? taskId;
-    //     final String? videoUrl;
-    //     final String? taskName;
-    //     if (extra is Map<String, dynamic>) {
-    //       taskId = extra['taskId'] as String?;
-    //       videoUrl = extra['videoUrl'] as String?;
-    //       taskName = extra['taskName'] as String?;
-    //     } else {
-    //       taskId = extra as String?;
-    //       videoUrl = null;
-    //       taskName = null;
-    //     }
-    //     return MaterialPage(child: CourtReferenceScreenWidget(taskId: taskId, videoUrl: videoUrl, taskName: taskName));
-    //   },
-    // ),
-    // GoRoute(
-    //   path: AppRoutes.serveStats,
-    //   pageBuilder: (context, state) {
-    //     final extra = state.extra;
-    //     final String? taskId;
-    //     final String? videoUrl;
-    //     final String? taskName;
-    //     if (extra is Map<String, dynamic>) {
-    //       taskId = extra['taskId'] as String?;
-    //       videoUrl = extra['videoUrl'] as String?;
-    //       taskName = extra['taskName'] as String?;
-    //     } else {
-    //       taskId = extra as String?;
-    //       videoUrl = null;
-    //       taskName = null;
-    //     }
-    //     return MaterialPage(child: ServeStatsScreenWidget(taskId: taskId, videoUrl: videoUrl, taskName: taskName));
-    //   },
-    // ),
+    GoRoute(
+      path: '/',
+      redirect: (context, state) => AppRoutes.quickPlay,
+    ),
+    ShellRoute(
+      navigatorKey: _parallaxShellNavigatorKey,
+      builder: (context, state, child) => ParallaxShell(child: child),
+      routes: [
+        GoRoute(
+          path: '/quickplay',
+          builder: (context, state) => const QuickPlayScreenWidget(),
+        ),
+        GoRoute(
+          path: '/collection',
+          redirect: (context, state) {
+            if (state.uri.path == '/collection') {
+              return AppRoutes.collectionDefault;
+            }
+            return null;
+          },
+          routes: [
+            GoRoute(
+              path: 'music',
+              redirect: (context, state) {
+                if (state.uri.path == '/collection/music') {
+                  return AppRoutes.collectionDefault;
+                }
+                return null;
+              },
+              routes: [
+                GoRoute(
+                  path: ':view',
+                  builder: (context, state) {
+                    final view = state.pathParameters['view'] ?? 'artists';
+                    return CollectionMusicScreen(view: view);
+                  },
+                ),
+              ],
+            ),
+            GoRoute(
+              path: ':library',
+              builder: (context, state) {
+                final library = state.pathParameters['library']!;
+                return CollectionLibraryScreen(library: library);
+              },
+            ),
+          ],
+        ),
+        GoRoute(
+          path: '/marketplace',
+          builder: (context, state) => const MarketplaceScreen(),
+        ),
+        GoRoute(
+          path: '/social',
+          redirect: (context, state) {
+            if (state.uri.path == '/social') {
+              return AppRoutes.socialDefault;
+            }
+            return null;
+          },
+          routes: [
+            GoRoute(
+              path: ':tab',
+              builder: (context, state) {
+                final tab = state.pathParameters['tab'] ?? 'inbox';
+                return SocialScreen(tab: tab);
+              },
+            ),
+          ],
+        ),
+        GoRoute(
+          path: '/settings',
+          builder: (context, state) => const SettingsScreen(),
+        ),
+      ],
+    ),
+    GoRoute(
+      path: '/now-playing',
+      builder: (context, state) => const NowPlayingScreen(),
+    ),
+    GoRoute(
+      path: '/mini-player',
+      builder: (context, state) => const MiniPlayerScreen(),
+    ),
   ],
 );

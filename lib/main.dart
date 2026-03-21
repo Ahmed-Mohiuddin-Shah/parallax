@@ -1,3 +1,4 @@
+import 'package:parallax/configs/constants/parallax_tokens.dart';
 import 'package:parallax/routes/router.dart';
 import 'package:parallax/configs/utils/logger.dart';
 // import 'package:acevision_app/db/isar_provider.dart';
@@ -49,6 +50,7 @@ class MainApp extends StatelessWidget {
       return MaterialApp.router(
         routerConfig: router,
         debugShowCheckedModeBanner: false,
+        theme: ParallaxTokens.themeLight(),
       // ),
     );
   }
