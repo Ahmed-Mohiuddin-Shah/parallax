@@ -1,144 +1,55 @@
-// Don't forget to make the changes mentioned in
-// https://github.com/bitsdojo/bitsdojo_window#getting-started
-
+import 'package:parallax/routes/router.dart';
+import 'package:parallax/configs/utils/logger.dart';
+// import 'package:acevision_app/db/isar_provider.dart';
+// import 'package:acevision_app/logic/dashboard/cubit/dashboard_cubit.dart';
 import 'package:flutter/material.dart';
-import 'package:bitsdojo_window/bitsdojo_window.dart';
+// import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
-void main() {
-  appWindow.size = const Size(600, 450);
-  runApp(const MyApp());
-  appWindow.show();
-  doWhenWindowReady(() {
-    final win = appWindow;
-    const initialSize = Size(600, 450);
-    win.minSize = initialSize;
-    win.size = initialSize;
-    win.alignment = Alignment.center;
-    win.title = "Custom window with Flutter";
-    win.show();
-  });
-}
-
-const borderColor = Color(0xFF805306);
-
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        body: WindowBorder(
-          color: borderColor,
-          width: 1,
-          child: const Row(children: [LeftSide(), RightSide()]),
-        ),
-      ),
+void main() async {
+  AppLogger.info('App initialization started', tag: 'Main');
+  try {
+    WidgetsFlutterBinding.ensureInitialized();
+    AppLogger.info('WidgetsFlutterBinding initialized', tag: 'Main');
+    
+    AppLogger.info('Loading environment variables', tag: 'Main');
+    await dotenv.load(fileName: '.env');
+    AppLogger.info('Environment variables loaded', tag: 'Main');
+    
+    // AppLogger.info('Initializing Isar database', tag: 'Main');
+    // await initIsar();
+    
+    AppLogger.info('App initialization complete, starting app', tag: 'Main');
+    runApp(const MainApp());
+  } catch (e, stackTrace) {
+    AppLogger.error(
+      'Error during app initialization',
+      tag: 'Main',
+      error: e,
+      stackTrace: stackTrace,
     );
+    rethrow;
   }
 }
 
-const sidebarColor = Color(0xFFF6A00C);
-
-class LeftSide extends StatelessWidget {
-  const LeftSide({super.key});
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: 200,
-      child: Container(
-        color: sidebarColor,
-        child: Column(
-          children: [
-            WindowTitleBarBox(child: MoveWindow()),
-            Expanded(child: Container()),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-const backgroundStartColor = Color(0xFFFFD500);
-const backgroundEndColor = Color(0xFFF6A00C);
-
-class RightSide extends StatelessWidget {
-  const RightSide({super.key});
-  @override
-  Widget build(BuildContext context) {
-    return Expanded(
-      child: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [backgroundStartColor, backgroundEndColor],
-            stops: [0.0, 1.0],
-          ),
-        ),
-        child: Column(
-          children: [
-            WindowTitleBarBox(
-              child: Row(
-                children: [
-                  Expanded(child: MoveWindow()),
-                  const WindowButtons(),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-final buttonColors = WindowButtonColors(
-  iconNormal: const Color(0xFF805306),
-  mouseOver: const Color(0xFFF6A00C),
-  mouseDown: const Color(0xFF805306),
-  iconMouseOver: const Color(0xFF805306),
-  iconMouseDown: const Color(0xFFFFD500),
-);
-
-final closeButtonColors = WindowButtonColors(
-  mouseOver: const Color(0xFFD32F2F),
-  mouseDown: const Color(0xFFB71C1C),
-  iconNormal: const Color(0xFF805306),
-  iconMouseOver: Colors.white,
-);
-
-class WindowButtons extends StatefulWidget {
-  const WindowButtons({super.key});
-
-  @override
-  State<WindowButtons> createState() => _WindowButtonsState();
-}
-
-class _WindowButtonsState extends State<WindowButtons> {
-  void maximizeOrRestore() {
-    setState(() {
-      appWindow.maximizeOrRestore();
-    });
-  }
+class MainApp extends StatelessWidget {
+  const MainApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: [
-        MinimizeWindowButton(colors: buttonColors),
-        appWindow.isMaximized
-            ? RestoreWindowButton(
-                colors: buttonColors,
-                onPressed: maximizeOrRestore,
-              )
-            : MaximizeWindowButton(
-                colors: buttonColors,
-                onPressed: maximizeOrRestore,
-              ),
-        CloseWindowButton(colors: closeButtonColors),
-      ],
+    // return MultiBlocProvider(
+    //   providers: [
+        // BlocProvider(create: (_) => SplashCubit()),
+        // BlocProvider(create: (_) => VideoPlayerCubit()),
+        // BlocProvider(create: (_) => UploadCubit()),
+        // BlocProvider(create: (_) => DashboardCubit(TaskRepository())),
+        // BlocProvider(create: (_) => SpeedAnalyticsCubit(TaskRepository())),
+      // ],
+      // child: MaterialApp.router(
+      return MaterialApp.router(
+        routerConfig: router,
+        debugShowCheckedModeBanner: false,
+      // ),
     );
   }
 }
