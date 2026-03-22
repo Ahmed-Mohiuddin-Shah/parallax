@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:parallax/configs/utils/utils.dart';
 import 'package:parallax/presentation/widgets/parallax/parallax_collection_sub_nav.dart';
 import 'package:parallax/presentation/widgets/parallax/parallax_gradient_accent.dart';
 import 'package:parallax/presentation/widgets/parallax/parallax_main_nav.dart';
@@ -18,8 +19,11 @@ class ParallaxHeader extends StatelessWidget {
     final showSocialSub = path.startsWith('/social');
     final showMusicViewNav = path.startsWith('/collection/music/');
 
+    final EdgeInsets padding = XUtils.getSafeAreaPadding(context);
+    final Size size = XUtils.getDimensions(context);
+
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 16, 24, 8),
+      padding: EdgeInsets.only(top: padding.top, bottom: padding.bottom + size.height * 0.02, ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

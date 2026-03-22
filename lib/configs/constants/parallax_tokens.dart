@@ -12,9 +12,6 @@ abstract final class ParallaxTokens {
     colors: [accentPinkDeep, accentOrange],
   );
 
-  static const Color quickPlayBgTop = Color(0xFF1A0A2E);
-  static const Color quickPlayBgBottom = Color(0xFF0D0D0D);
-
   static const Color lightBackground = Color(0xFFFFFFFF);
   static const Color textPrimaryLight = Color(0xFF000000);
   static const Color textSecondaryLight = Color(0xFF808080);
@@ -54,7 +51,6 @@ abstract final class ParallaxTokens {
       colorScheme: ColorScheme.fromSeed(
         seedColor: accentPink,
         brightness: Brightness.dark,
-        surface: quickPlayBgBottom,
       ),
       scaffoldBackgroundColor: Colors.transparent,
     );

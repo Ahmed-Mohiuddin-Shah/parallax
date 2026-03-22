@@ -22,7 +22,7 @@ abstract class XUtils {
     return getTextDirection(context) == TextDirection.rtl;
   }
 
-  static EdgeInsets getPadding(BuildContext context) {
+  static EdgeInsets getSafeAreaPadding(BuildContext context) {
     final MediaQueryData? mediaQueryData = MediaQuery.maybeOf(context);
     if (mediaQueryData == null) {
       return const EdgeInsets.all(0);

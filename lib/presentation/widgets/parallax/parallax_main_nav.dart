@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:parallax/configs/constants/parallax_tokens.dart';
 import 'package:parallax/routes/app_routes.dart';
+import 'package:parallax/routes/parallax_back_navigation.dart';
 
 class ParallaxMainNav extends StatelessWidget {
   const ParallaxMainNav({super.key, required this.isDark});
@@ -28,13 +29,7 @@ class ParallaxMainNav extends StatelessWidget {
         IconButton(
           padding: EdgeInsets.zero,
           constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
-          onPressed: () {
-            if (context.canPop()) {
-              context.pop();
-            } else {
-              context.go(AppRoutes.quickPlay);
-            }
-          },
+          onPressed: () => ParallaxBackNavigation.handle(context),
           icon: Icon(
             Icons.arrow_back_ios_new,
             size: 14,

@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 
 class AppColors {
+
+  static const Color quickPlayBackground = Color(0xFF11090F);
+  static const Color quickPlayFadedCenter = Color(0xFF3B373A);
+
   static const Color primary = Color(0xFF3FA34D);
   static const Color secondary = Color(0xFF9BE28C);
   static const Color accent = Color(0xFFA3A3A3);

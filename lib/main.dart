@@ -50,7 +50,6 @@ class MainApp extends StatelessWidget {
       return MaterialApp.router(
         routerConfig: router,
         debugShowCheckedModeBanner: false,
-        theme: ParallaxTokens.themeLight(),
       // ),
     );
   }
