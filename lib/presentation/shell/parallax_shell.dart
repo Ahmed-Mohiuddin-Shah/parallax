@@ -4,7 +4,6 @@ import 'package:parallax/configs/constants/colors.dart';
 import 'package:parallax/configs/constants/parallax_tokens.dart';
 import 'package:parallax/presentation/widgets/parallax/parallax_header.dart';
 import 'package:parallax/presentation/widgets/parallax/parallax_now_playing_bar.dart';
-import 'package:parallax/routes/parallax_back_navigation.dart';
 
 class ParallaxShell extends StatelessWidget {
   const ParallaxShell({super.key, required this.child});
