@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:parallax/configs/constants/colors.dart';
 import 'package:parallax/configs/constants/parallax_tokens.dart';
 
 class SettingsScreen extends StatefulWidget {
@@ -55,8 +56,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       fontSize: 12,
                       fontWeight: on ? FontWeight.w600 : FontWeight.w300,
                       color: on
-                          ? ParallaxTokens.textPrimaryLight
-                          : ParallaxTokens.textSecondaryLight,
+                          ? AppColors.textPrimaryLight
+                          : AppColors.textSecondaryLight,
                       fontFamily: ParallaxTokens.fontFamily,
                       letterSpacing: 0.5,
                     ),
@@ -148,7 +149,7 @@ class _CollectionPane extends StatelessWidget {
             'Placeholder: libraries determine how Parallax finds media on this device.',
             style: TextStyle(
               fontSize: 13,
-              color: ParallaxTokens.textSecondaryLight,
+              color: AppColors.textSecondaryLight,
               fontFamily: ParallaxTokens.fontFamily,
             ),
           ),
@@ -205,7 +206,7 @@ class _CollectionPane extends StatelessWidget {
                           e.$2,
                           style: const TextStyle(
                             fontSize: 12,
-                            color: ParallaxTokens.textSecondaryLight,
+                            color: AppColors.textSecondaryLight,
                             fontFamily: ParallaxTokens.fontFamily,
                           ),
                         ),
@@ -247,7 +248,7 @@ class _ChromeButton extends StatelessWidget {
     return OutlinedButton(
       onPressed: onPressed,
       style: OutlinedButton.styleFrom(
-        foregroundColor: ParallaxTokens.textPrimaryLight,
+        foregroundColor: AppColors.textPrimaryLight,
         side: const BorderSide(color: Color(0xFFCCCCCC)),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),

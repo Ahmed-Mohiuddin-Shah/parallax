@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:parallax/configs/constants/colors.dart';
 import 'package:parallax/configs/constants/parallax_tokens.dart';
 
 class ParallaxSocialSubNav extends StatelessWidget {
@@ -28,8 +29,8 @@ class ParallaxSocialSubNav extends StatelessWidget {
                   fontSize: 11,
                   fontWeight: isActive ? FontWeight.w600 : FontWeight.w300,
                   color: isActive
-                      ? ParallaxTokens.textPrimaryLight
-                      : ParallaxTokens.textSecondaryLight,
+                      ? AppColors.textPrimaryLight
+                      : AppColors.textSecondaryLight,
                   fontFamily: ParallaxTokens.fontFamily,
                   letterSpacing: 0.6,
                 ),

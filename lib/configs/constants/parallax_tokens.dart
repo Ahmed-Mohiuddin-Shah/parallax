@@ -6,59 +6,9 @@ abstract final class ParallaxTokens {
   static const Color accentPinkDeep = Color(0xFFE41B58);
   static const Color accentOrange = Color(0xFFF26D21);
 
-  static const LinearGradient accentGradient = LinearGradient(
-    begin: Alignment.topLeft,
-    end: Alignment.bottomRight,
-    colors: [accentPinkDeep, accentOrange],
-  );
-
-  static const Color lightBackground = Color(0xFFFFFFFF);
-  static const Color textPrimaryLight = Color(0xFF000000);
-  static const Color textSecondaryLight = Color(0xFF808080);
-  static const Color textInactiveLight = Color(0xFFB0B0B0);
-
-  static const Color textPrimaryDark = Color(0xFFFFFFFF);
-  static const Color textSecondaryDark = Color(0xB3FFFFFF);
-  static const Color textInactiveDark = Color(0x62FFFFFF);
-
   /// App-wide font family name (must match [pubspec.yaml] `family`).
   static const String fontFamily = 'Segoe UI';
   static const String fontFamilyItalic = 'Segoe UI Italic';
-
-  static ThemeData themeLight() {
-    final base = ThemeData(
-      useMaterial3: true,
-      brightness: Brightness.light,
-      fontFamily: fontFamily,
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: accentPink,
-        brightness: Brightness.light,
-        surface: lightBackground,
-      ),
-      scaffoldBackgroundColor: lightBackground,
-    );
-    return base.copyWith(
-      textTheme: _applyFont(base.textTheme),
-      primaryTextTheme: _applyFont(base.primaryTextTheme),
-    );
-  }
-
-  static ThemeData themeDark() {
-    final base = ThemeData(
-      useMaterial3: true,
-      brightness: Brightness.dark,
-      fontFamily: fontFamily,
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: accentPink,
-        brightness: Brightness.dark,
-      ),
-      scaffoldBackgroundColor: Colors.transparent,
-    );
-    return base.copyWith(
-      textTheme: _applyFont(base.textTheme),
-      primaryTextTheme: _applyFont(base.primaryTextTheme),
-    );
-  }
 
   static TextTheme _applyFont(TextTheme t) {
     return t.copyWith(

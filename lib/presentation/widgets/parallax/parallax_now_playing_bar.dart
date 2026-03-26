@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:parallax/configs/constants/colors.dart';
 import 'package:parallax/configs/constants/parallax_tokens.dart';
 
 class ParallaxNowPlayingBar extends StatelessWidget {
@@ -8,9 +9,9 @@ class ParallaxNowPlayingBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final iconMuted = isDark ? ParallaxTokens.textSecondaryDark : ParallaxTokens.textSecondaryLight;
+    final iconMuted = isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight;
     final textPrimary =
-        isDark ? ParallaxTokens.textPrimaryDark : ParallaxTokens.textPrimaryLight;
+        isDark ? AppColors.textPrimaryDark : AppColors.textPrimaryLight;
     final trackBg = isDark ? Colors.white : Colors.black87;
 
     return Container(

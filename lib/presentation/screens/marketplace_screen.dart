@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:parallax/configs/constants/colors.dart';
 import 'package:parallax/configs/constants/parallax_tokens.dart';
 
 class MarketplaceScreen extends StatelessWidget {
@@ -25,7 +26,7 @@ class MarketplaceScreen extends StatelessWidget {
             'Browse music and videos on Parallax Marketplace (placeholder).',
             style: TextStyle(
               fontSize: 14,
-              color: ParallaxTokens.textSecondaryLight,
+              color: AppColors.textSecondaryLight,
               fontFamily: ParallaxTokens.fontFamily,
             ),
           ),

@@ -1,5 +1,9 @@
 import 'package:parallax/configs/constants/colors.dart';
 import 'package:flutter/material.dart';
+import 'dart:ui' as ui;
+
+/// Enum to specify which metric to compute
+enum FontMetricType { ascender, descender }
 
 abstract class XUtils {
   static Size getDimensions(BuildContext context) {
@@ -75,7 +79,7 @@ abstract class XUtils {
             borderRadius: BorderRadius.circular(28.0), // High rounding
           ),
           elevation: 0,
-          backgroundColor: AppColors.base100,
+          backgroundColor: AppColors.lightBackground,
           child: Padding(
             padding: const EdgeInsets.symmetric(
               horizontal: 24.0,
@@ -91,7 +95,7 @@ abstract class XUtils {
                   style: TextStyle(
                     fontSize: 22.0,
                     fontWeight: FontWeight.w600,
-                    color: AppColors.text,
+                    color: AppColors.textPrimaryLight,
                     letterSpacing: -0.5,
                   ),
                 ),
@@ -104,7 +108,7 @@ abstract class XUtils {
                   style: TextStyle(
                     fontSize: 15.0,
                     fontWeight: FontWeight.w400,
-                    color: AppColors.neutral,
+                    color: AppColors.textSecondaryLight,
                     height: 1.4,
                   ),
                 ),
@@ -123,8 +127,8 @@ abstract class XUtils {
                           Navigator.of(context).pop();
                         },
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.base200,
-                          foregroundColor: AppColors.text,
+                          backgroundColor: AppColors.lightBackground,
+                          foregroundColor: AppColors.textPrimaryLight,
                           elevation: 0,
                           padding: const EdgeInsets.symmetric(vertical: 16.0),
                           shape: const StadiumBorder(),
@@ -147,7 +151,9 @@ abstract class XUtils {
                           borderRadius: BorderRadius.circular(30.0),
                           boxShadow: [
                             BoxShadow(
-                              color: AppColors.error.withValues(alpha: 0.4),
+                              color: AppColors.accentOrange.withValues(
+                                alpha: 0.4,
+                              ),
                               blurRadius: 16.0,
                               offset: const Offset(0, 6),
                             ),
@@ -161,8 +167,8 @@ abstract class XUtils {
                             }
                           },
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.error,
-                            foregroundColor: AppColors.textSecondary,
+                            backgroundColor: AppColors.accentOrange,
+                            foregroundColor: AppColors.textSecondaryLight,
                             elevation:
                                 0, // Handled by Container's BoxShadow for a softer look
                             padding: const EdgeInsets.symmetric(vertical: 16.0),
@@ -186,5 +192,39 @@ abstract class XUtils {
         );
       },
     );
+  }
+
+  /// Helper function to compute ascender or descender of a Text widget
+  static double getFontMetric({
+    required BuildContext context,
+    required Text textWidget,
+    FontMetricType metricType = FontMetricType.descender,
+  }) {
+    // Extract style from the Text widget or fallback to DefaultTextStyle
+    final defaultStyle = DefaultTextStyle.of(context).style;
+    final effectiveStyle = defaultStyle.merge(textWidget.style);
+
+    // Create a TextPainter for measurement
+    final textPainter = TextPainter(
+      text: TextSpan(text: textWidget.data ?? '', style: effectiveStyle),
+      textDirection: TextDirection.ltr,
+      maxLines: 1,
+    );
+
+    textPainter.layout();
+
+    // Get line metrics
+    final List<ui.LineMetrics> metrics = textPainter.computeLineMetrics();
+
+    if (metrics.isEmpty) return 0;
+
+    final line = metrics.first;
+
+    switch (metricType) {
+      case FontMetricType.ascender:
+        return line.ascent; // Distance above baseline
+      case FontMetricType.descender:
+        return line.descent; // Distance below baseline
+    }
   }
 }

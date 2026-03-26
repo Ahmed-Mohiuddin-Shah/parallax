@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:parallax/configs/constants/colors.dart';
 import 'package:parallax/configs/constants/parallax_tokens.dart';
 import 'package:parallax/presentation/widgets/parallax/parallax_empty_state_box.dart';
 
@@ -36,7 +37,7 @@ class SocialScreen extends StatelessWidget {
                         'sign in',
                         style: TextStyle(
                           fontSize: 12,
-                          color: ParallaxTokens.textSecondaryLight,
+                          color: AppColors.textSecondaryLight,
                           fontFamily: ParallaxTokens.fontFamily,
                         ),
                       ),
@@ -44,7 +45,7 @@ class SocialScreen extends StatelessWidget {
                       Icon(
                         Icons.open_in_new,
                         size: 12,
-                        color: ParallaxTokens.textSecondaryLight.withValues(alpha: 0.8),
+                        color: AppColors.textSecondaryLight.withValues(alpha: 0.8),
                       ),
                     ],
                   ),
@@ -65,7 +66,7 @@ class SocialScreen extends StatelessWidget {
           fontSize: 18,
           fontWeight: FontWeight.w300,
           fontFamily: ParallaxTokens.fontFamily,
-          color: ParallaxTokens.textSecondaryLight,
+          color: AppColors.textSecondaryLight,
         ),
       ),
     );

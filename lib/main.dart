@@ -1,3 +1,4 @@
+import 'package:parallax/configs/globals.dart';
 import 'package:parallax/routes/router.dart';
 import 'package:parallax/configs/utils/logger.dart';
 // import 'package:acevision_app/db/isar_provider.dart';
@@ -11,14 +12,14 @@ void main() async {
   try {
     WidgetsFlutterBinding.ensureInitialized();
     AppLogger.info('WidgetsFlutterBinding initialized', tag: 'Main');
-    
+
     AppLogger.info('Loading environment variables', tag: 'Main');
     await dotenv.load(fileName: '.env');
     AppLogger.info('Environment variables loaded', tag: 'Main');
-    
+
     // AppLogger.info('Initializing Isar database', tag: 'Main');
     // await initIsar();
-    
+
     AppLogger.info('App initialization complete, starting app', tag: 'Main');
     runApp(const MainApp());
   } catch (e, stackTrace) {
@@ -37,18 +38,19 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppGlobals.initializeDynamicTextSizes(context);
     // return MultiBlocProvider(
     //   providers: [
-        // BlocProvider(create: (_) => SplashCubit()),
-        // BlocProvider(create: (_) => VideoPlayerCubit()),
-        // BlocProvider(create: (_) => UploadCubit()),
-        // BlocProvider(create: (_) => DashboardCubit(TaskRepository())),
-        // BlocProvider(create: (_) => SpeedAnalyticsCubit(TaskRepository())),
-      // ],
-      // child: MaterialApp.router(
-      return MaterialApp.router(
-        routerConfig: router,
-        debugShowCheckedModeBanner: false,
+    // BlocProvider(create: (_) => SplashCubit()),
+    // BlocProvider(create: (_) => VideoPlayerCubit()),
+    // BlocProvider(create: (_) => UploadCubit()),
+    // BlocProvider(create: (_) => DashboardCubit(TaskRepository())),
+    // BlocProvider(create: (_) => SpeedAnalyticsCubit(TaskRepository())),
+    // ],
+    // child: MaterialApp.router(
+    return MaterialApp.router(
+      routerConfig: router,
+      debugShowCheckedModeBanner: false,
       // ),
     );
   }

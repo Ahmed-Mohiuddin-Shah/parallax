@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:parallax/configs/constants/colors.dart';
 import 'package:parallax/configs/constants/parallax_tokens.dart';
 import 'package:parallax/presentation/widgets/parallax/parallax_empty_state_box.dart';
 
@@ -26,7 +27,7 @@ class CollectionLibraryScreen extends StatelessWidget {
                     fontSize: 22,
                     fontWeight: FontWeight.w300,
                     letterSpacing: 0.5,
-                    color: ParallaxTokens.textPrimaryLight,
+                    color: AppColors.textPrimaryLight,
                     fontFamily: ParallaxTokens.fontFamily,
                   ),
                 ),
@@ -93,7 +94,7 @@ class _ExternalStyleLink extends StatelessWidget {
           label,
           style: const TextStyle(
             fontSize: 12,
-            color: ParallaxTokens.textSecondaryLight,
+            color: AppColors.textSecondaryLight,
             fontFamily: ParallaxTokens.fontFamily,
           ),
         ),
@@ -101,7 +102,7 @@ class _ExternalStyleLink extends StatelessWidget {
         Icon(
           Icons.open_in_new,
           size: 12,
-          color: ParallaxTokens.textSecondaryLight.withValues(alpha: 0.8),
+          color: AppColors.textSecondaryLight.withValues(alpha: 0.8),
         ),
       ],
     );

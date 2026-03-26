@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:parallax/configs/constants/colors.dart';
 import 'package:parallax/configs/constants/parallax_tokens.dart';
 
 class CollectionMusicScreen extends StatelessWidget {
@@ -38,7 +39,7 @@ class CollectionMusicScreen extends StatelessWidget {
             fontSize: 18,
             fontWeight: FontWeight.w300,
             fontFamily: ParallaxTokens.fontFamily,
-            color: ParallaxTokens.textSecondaryLight,
+            color: AppColors.textSecondaryLight,
           ),
         ),
       );
@@ -67,7 +68,7 @@ class CollectionMusicScreen extends StatelessWidget {
                     style: const TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w300,
-                      color: ParallaxTokens.textSecondaryLight,
+                      color: AppColors.textSecondaryLight,
                       fontFamily: ParallaxTokens.fontFamily,
                     ),
                   ),
@@ -119,7 +120,7 @@ class CollectionMusicScreen extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
                           fontSize: 10,
-                          color: ParallaxTokens.textSecondaryLight,
+                          color: AppColors.textSecondaryLight,
                           fontFamily: ParallaxTokens.fontFamily,
                         ),
                       ),
@@ -161,7 +162,7 @@ class CollectionMusicScreen extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w300,
-                              color: playing ? ParallaxTokens.accentPink : ParallaxTokens.textSecondaryLight,
+                              color: playing ? AppColors.accentPink : AppColors.textSecondaryLight,
                               fontFamily: ParallaxTokens.fontFamily,
                             ),
                           ),
@@ -170,7 +171,7 @@ class CollectionMusicScreen extends StatelessWidget {
                           Icon(Icons.favorite_border, size: 14, color: Colors.grey.shade300),
                         if (playing) ...[
                           const SizedBox(width: 6),
-                          Icon(Icons.graphic_eq, size: 14, color: ParallaxTokens.accentPink),
+                          Icon(Icons.graphic_eq, size: 14, color: AppColors.accentPink),
                         ],
                       ],
                     ),

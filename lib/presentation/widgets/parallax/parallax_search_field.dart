@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:parallax/configs/constants/colors.dart';
 import 'package:parallax/configs/constants/parallax_tokens.dart';
 
 class ParallaxSearchField extends StatelessWidget {
@@ -9,7 +10,7 @@ class ParallaxSearchField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final border = isDark ? Colors.white24 : const Color(0xFFCCCCCC);
-    final hint = isDark ? ParallaxTokens.textInactiveDark : ParallaxTokens.textInactiveLight;
+    final hint = isDark ? AppColors.textInactiveDark : AppColors.textInactiveLight;
 
     return SizedBox(
       width: 220,
@@ -17,7 +18,7 @@ class ParallaxSearchField extends StatelessWidget {
       child: TextField(
         style: TextStyle(
           fontSize: 11,
-          color: isDark ? ParallaxTokens.textPrimaryDark : ParallaxTokens.textPrimaryLight,
+          color: isDark ? AppColors.textPrimaryDark : AppColors.textPrimaryLight,
           fontFamily: ParallaxTokens.fontFamily,
         ),
         decoration: InputDecoration(
@@ -33,7 +34,7 @@ class ParallaxSearchField extends StatelessWidget {
           suffixIcon: Icon(
             Icons.search,
             size: 16,
-            color: isDark ? ParallaxTokens.textSecondaryDark : ParallaxTokens.textSecondaryLight,
+            color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
           ),
           suffixIconConstraints: const BoxConstraints(minWidth: 32, minHeight: 24),
           enabledBorder: OutlineInputBorder(

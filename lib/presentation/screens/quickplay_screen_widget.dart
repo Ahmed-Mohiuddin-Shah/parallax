@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:parallax/configs/constants/parallax_tokens.dart';
+import 'package:parallax/configs/globals.dart';
+import 'package:parallax/configs/utils/utils.dart';
 import 'package:parallax/presentation/widgets/parallax/parallax_section_header.dart';
 
 class QuickPlayScreenWidget extends StatelessWidget {
@@ -7,26 +9,33 @@ class QuickPlayScreenWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final Size size = XUtils.getDimensions(context);
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Expanded(
           child: SingleChildScrollView(
             scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.only(left: 40, top: 20),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
+            padding: EdgeInsets.only(
+              left: size.width * 0.04,
+              top: size.height * 0.02,
+            ),
+            child: Column(
+              spacing: size.height * 0.02,
               children: [
-                _buildPinsSection(),
-                const SizedBox(width: 50),
-                _buildWelcomeSection(),
-                const SizedBox(width: 50),
-                _buildNewSection(),
-                const SizedBox(width: 50),
-                _buildHistorySection(),
-                const SizedBox(width: 50),
+                Row(
+                  spacing: size.width * 0.02,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    _buildPinsSection(context),
+                    _buildWelcomeSection(),
+                    _buildNewSection(),
+                    _buildHistorySection(),
+                  ],
+                ),
                 _buildSmartDjStrip(),
-                const SizedBox(width: 100),
               ],
             ),
           ),
@@ -35,19 +44,21 @@ class QuickPlayScreenWidget extends StatelessWidget {
     );
   }
 
-  Widget _buildPinsSection() {
+  Widget _buildPinsSection(BuildContext context) {
+    final Size size = XUtils.getDimensions(context);
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.end,
       children: [
         const ParallaxSectionHeader(title: 'pins'),
-        const SizedBox(height: 10),
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: size.width * 0.001,
           children: [
             SizedBox(
-              width: 150,
-              height: 150,
+              width: size.height * 0.25,
+              height: size.height * 0.25,
               child: GridView.builder(
+                padding: EdgeInsets.all(0),
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
                 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
@@ -63,12 +74,21 @@ class QuickPlayScreenWidget extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(width: 15),
-            const SizedBox(
-              width: 150,
+            Container(
+              width: size.height * 0.2,
+              height: size.height * 0.15,
+              padding: EdgeInsets.all(size.width * 0.01),
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.06),
+                border: Border.all(color: Colors.white24, width: 1),
+              ),
               child: Text(
                 'To add something to Quickplay, right-click it and select Pin to Quickplay.',
-                style: TextStyle(color: Colors.white54, fontSize: 12, fontFamily: ParallaxTokens.fontFamily),
+                style: TextStyle(
+                  color: Colors.white54,
+                  fontSize: AppGlobals.dts.fs14,
+                  fontFamily: ParallaxTokens.fontFamily,
+                ),
                 textAlign: TextAlign.right,
               ),
             ),
@@ -82,13 +102,20 @@ class QuickPlayScreenWidget extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const ParallaxSectionHeader(title: 'welcome', color: ParallaxTokens.accentPink),
+        const ParallaxSectionHeader(
+          title: 'welcome',
+          color: ParallaxTokens.accentPink,
+        ),
         const SizedBox(height: 10),
         const SizedBox(
           width: 300,
           child: Text(
             'Click any item in Quickplay to dive right in. Or start building your collection at Parallax Music Marketplace with a Parallax Music Pass trial (placeholder).',
-            style: TextStyle(color: Colors.white, fontSize: 13, fontFamily: ParallaxTokens.fontFamily),
+            style: TextStyle(
+              color: Colors.white,
+              fontSize: 13,
+              fontFamily: ParallaxTokens.fontFamily,
+            ),
           ),
         ),
         const SizedBox(height: 20),
@@ -96,7 +123,10 @@ class QuickPlayScreenWidget extends StatelessWidget {
           children: [
             _buildCircularAction(Icons.queue_music, 'GO TO YOUR\nCOLLECTION'),
             const SizedBox(width: 20),
-            _buildCircularAction(Icons.shopping_cart, 'SHOP FOR MUSIC\n& VIDEOS'),
+            _buildCircularAction(
+              Icons.shopping_cart,
+              'SHOP FOR MUSIC\n& VIDEOS',
+            ),
             const SizedBox(width: 20),
             _buildCircularAction(
               Icons.credit_card,
@@ -109,7 +139,11 @@ class QuickPlayScreenWidget extends StatelessWidget {
     );
   }
 
-  Widget _buildCircularAction(IconData icon, String label, {Color iconColor = Colors.white}) {
+  Widget _buildCircularAction(
+    IconData icon,
+    String label, {
+    Color iconColor = Colors.white,
+  }) {
     return Column(
       children: [
         Container(
@@ -179,13 +213,25 @@ class QuickPlayScreenWidget extends StatelessWidget {
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _buildAlbumArtPlaceholder('WWF Tough Enough', 150, color: Colors.orange[900]),
+            _buildAlbumArtPlaceholder(
+              'WWF Tough Enough',
+              150,
+              color: Colors.orange[900],
+            ),
             const SizedBox(width: 5),
             Column(
               children: [
-                _buildAlbumArtPlaceholder('Rob Zombie', 72, color: Colors.teal[900]),
+                _buildAlbumArtPlaceholder(
+                  'Rob Zombie',
+                  72,
+                  color: Colors.teal[900],
+                ),
                 const SizedBox(height: 5),
-                _buildAlbumArtPlaceholder('Wolfmother', 72, color: Colors.blueGrey[900]),
+                _buildAlbumArtPlaceholder(
+                  'Wolfmother',
+                  72,
+                  color: Colors.blueGrey[900],
+                ),
               ],
             ),
             const SizedBox(width: 5),
@@ -237,7 +283,10 @@ class QuickPlayScreenWidget extends StatelessWidget {
       alignment: Alignment.center,
       child: Text(
         title,
-        style: const TextStyle(fontSize: 10, fontFamily: ParallaxTokens.fontFamily),
+        style: const TextStyle(
+          fontSize: 10,
+          fontFamily: ParallaxTokens.fontFamily,
+        ),
         textAlign: TextAlign.center,
       ),
     );

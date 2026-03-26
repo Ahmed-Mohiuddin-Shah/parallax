@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:parallax/configs/constants/colors.dart';
 import 'package:parallax/configs/constants/parallax_tokens.dart';
 
 class MiniPlayerScreen extends StatelessWidget {
@@ -9,9 +10,7 @@ class MiniPlayerScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.black,
       body: Container(
-        decoration: BoxDecoration(
-          border: Border.all(color: Colors.white24),
-        ),
+        decoration: BoxDecoration(border: Border.all(color: Colors.white24)),
         child: Column(
           children: [
             Padding(
@@ -22,7 +21,7 @@ class MiniPlayerScreen extends StatelessWidget {
                     width: 28,
                     height: 4,
                     decoration: const BoxDecoration(
-                      gradient: ParallaxTokens.accentGradient,
+                      gradient: AppColors.accentGradient,
                     ),
                   ),
                   const Spacer(),
@@ -68,7 +67,11 @@ class MiniPlayerScreen extends StatelessWidget {
                 child: Container(
                   color: Colors.grey.shade900,
                   alignment: Alignment.center,
-                  child: const Icon(Icons.waves, color: Colors.white24, size: 64),
+                  child: const Icon(
+                    Icons.waves,
+                    color: Colors.white24,
+                    size: 64,
+                  ),
                 ),
               ),
             ),
@@ -79,7 +82,11 @@ class MiniPlayerScreen extends StatelessWidget {
                 children: [
                   const Text(
                     '3:42',
-                    style: TextStyle(color: Colors.white70, fontSize: 10, fontFamily: ParallaxTokens.fontFamily),
+                    style: TextStyle(
+                      color: Colors.white70,
+                      fontSize: 10,
+                      fontFamily: ParallaxTokens.fontFamily,
+                    ),
                   ),
                   Expanded(
                     child: Padding(
@@ -89,7 +96,11 @@ class MiniPlayerScreen extends StatelessWidget {
                   ),
                   const Text(
                     '-0:51',
-                    style: TextStyle(color: Colors.white70, fontSize: 10, fontFamily: ParallaxTokens.fontFamily),
+                    style: TextStyle(
+                      color: Colors.white70,
+                      fontSize: 10,
+                      fontFamily: ParallaxTokens.fontFamily,
+                    ),
                   ),
                 ],
               ),
@@ -112,11 +123,19 @@ class MiniPlayerScreen extends StatelessWidget {
                 children: [
                   Text(
                     'Reinventing Your Exit',
-                    style: TextStyle(color: Colors.white38, fontSize: 11, fontFamily: ParallaxTokens.fontFamily),
+                    style: TextStyle(
+                      color: Colors.white38,
+                      fontSize: 11,
+                      fontFamily: ParallaxTokens.fontFamily,
+                    ),
                   ),
                   Text(
                     'Mercy Me',
-                    style: TextStyle(color: Colors.white24, fontSize: 11, fontFamily: ParallaxTokens.fontFamily),
+                    style: TextStyle(
+                      color: Colors.white24,
+                      fontSize: 11,
+                      fontFamily: ParallaxTokens.fontFamily,
+                    ),
                   ),
                 ],
               ),
@@ -129,7 +148,11 @@ class MiniPlayerScreen extends StatelessWidget {
                 children: [
                   Icon(Icons.shuffle, color: Colors.white54, size: 18),
                   Icon(Icons.skip_previous, color: Colors.white, size: 22),
-                  Icon(Icons.pause_circle_outline, color: Colors.white, size: 36),
+                  Icon(
+                    Icons.pause_circle_outline,
+                    color: Colors.white,
+                    size: 36,
+                  ),
                   Icon(Icons.skip_next, color: Colors.white, size: 22),
                   Icon(Icons.repeat, color: Colors.white54, size: 18),
                   Icon(Icons.volume_up, color: Colors.white54, size: 18),
