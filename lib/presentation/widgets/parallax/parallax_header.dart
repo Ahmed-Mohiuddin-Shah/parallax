@@ -149,14 +149,13 @@ class ParallaxHeader extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Expanded(child: ParallaxMainNav(isDark: isDark)),
-                      ParallaxTopUtilities(
-                        isDark: isDark,
-                        showSearch: true,
-                        showMusicViewNav: showMusicViewNav,
-                      ),
+                      ParallaxTopUtilities(isDark: isDark, showSearch: true),
                     ],
                   ),
-                  if (showCollectionSub) const ParallaxCollectionSubNav(),
+                  if (showCollectionSub)
+                    ParallaxCollectionSubNav(
+                      showMusicViewNav: showMusicViewNav,
+                    ),
                   if (showSocialSub) const ParallaxSocialSubNav(),
                 ],
               ),

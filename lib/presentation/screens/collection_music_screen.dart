@@ -16,9 +16,39 @@ class CollectionMusicScreen extends StatelessWidget {
     'Papa Roach',
     'Rob Zombie',
     'Wolfmother',
+    'Alkaline Trio',
+    'Andrew Foy',
+    'Audioslave',
+    'Fall Out Boy',
+    'Nickelback',
+    'Papa Roach',
+    'Rob Zombie',
+    'Wolfmother',
+    'Alkaline Trio',
+    'Andrew Foy',
+    'Audioslave',
+    'Fall Out Boy',
+    'Nickelback',
+    'Papa Roach',
+    'Rob Zombie',
+    'Wolfmother',
   ];
 
   static const _songs = [
+    '7 Minutes In Heaven',
+    'At My Worst',
+    'Believe It or Not',
+    'Feel So Numb',
+    'Mercy Me',
+    'Reinventing Your Exit',
+    'Your Time Has Come',
+    '7 Minutes In Heaven',
+    'At My Worst',
+    'Believe It or Not',
+    'Feel So Numb',
+    'Mercy Me',
+    'Reinventing Your Exit',
+    'Your Time Has Come',
     '7 Minutes In Heaven',
     'At My Worst',
     'Believe It or Not',
@@ -55,6 +85,7 @@ class CollectionMusicScreen extends StatelessWidget {
             child: _ColumnBlock(
               title: '8 ARTISTS A-Z',
               child: ListView.separated(
+                primary: false,
                 itemCount: _artists.length,
                 separatorBuilder: (context, index) => Divider(
                   key: ValueKey('a-$index'),
@@ -82,6 +113,7 @@ class CollectionMusicScreen extends StatelessWidget {
             child: _ColumnBlock(
               title: '12 ALBUMS BY DATE ADDED',
               child: GridView.builder(
+                primary: false,
                 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 4,
                   mainAxisSpacing: 12,
@@ -95,11 +127,19 @@ class CollectionMusicScreen extends StatelessWidget {
                     children: [
                       Expanded(
                         child: Container(
-                          color: Color.fromARGB(255, 32 + i * 6, 32 + i * 5, 32 + i * 4),
+                          color: Color.fromARGB(
+                            255,
+                            32 + i * 6,
+                            32 + i * 5,
+                            32 + i * 4,
+                          ),
                           alignment: Alignment.center,
                           child: Text(
                             'Album ${i + 1}',
-                            style: const TextStyle(fontSize: 10, color: Colors.white70),
+                            style: const TextStyle(
+                              fontSize: 10,
+                              color: Colors.white70,
+                            ),
                           ),
                         ),
                       ),
@@ -138,12 +178,21 @@ class CollectionMusicScreen extends StatelessWidget {
               trailing: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.favorite_border, size: 14, color: Colors.grey.shade400),
+                  Icon(
+                    Icons.favorite_border,
+                    size: 14,
+                    color: Colors.grey.shade400,
+                  ),
                   const SizedBox(width: 8),
-                  Icon(Icons.phone_iphone, size: 14, color: Colors.grey.shade400),
+                  Icon(
+                    Icons.phone_iphone,
+                    size: 14,
+                    color: Colors.grey.shade400,
+                  ),
                 ],
               ),
               child: ListView.separated(
+                primary: false,
                 itemCount: _songs.length,
                 separatorBuilder: (context, index) => Divider(
                   key: ValueKey('a-$index'),
@@ -162,16 +211,26 @@ class CollectionMusicScreen extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w300,
-                              color: playing ? AppColors.accentPink : AppColors.textSecondaryLight,
+                              color: playing
+                                  ? AppColors.accentPink
+                                  : AppColors.textSecondaryLight,
                               fontFamily: ParallaxTokens.fontFamily,
                             ),
                           ),
                         ),
                         if (i.isEven)
-                          Icon(Icons.favorite_border, size: 14, color: Colors.grey.shade300),
+                          Icon(
+                            Icons.favorite_border,
+                            size: 14,
+                            color: Colors.grey.shade300,
+                          ),
                         if (playing) ...[
                           const SizedBox(width: 6),
-                          Icon(Icons.graphic_eq, size: 14, color: AppColors.accentPink),
+                          Icon(
+                            Icons.graphic_eq,
+                            size: 14,
+                            color: AppColors.accentPink,
+                          ),
                         ],
                       ],
                     ),
@@ -187,11 +246,7 @@ class CollectionMusicScreen extends StatelessWidget {
 }
 
 class _ColumnBlock extends StatelessWidget {
-  const _ColumnBlock({
-    required this.title,
-    required this.child,
-    this.trailing,
-  });
+  const _ColumnBlock({required this.title, required this.child, this.trailing});
 
   final String title;
   final Widget child;
@@ -219,7 +274,9 @@ class _ColumnBlock extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 12),
-        Expanded(child: child),
+        Expanded(
+          child: child,
+        ),
       ],
     );
   }

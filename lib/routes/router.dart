@@ -12,25 +12,64 @@ import 'package:parallax/presentation/screens/social_screen.dart';
 import 'package:parallax/presentation/shell/parallax_shell.dart';
 import 'package:parallax/routes/app_routes.dart';
 
-final GlobalKey<NavigatorState> _parallaxShellNavigatorKey = GlobalKey<NavigatorState>(
-  debugLabel: 'parallaxShell',
-);
+final GlobalKey<NavigatorState> _parallaxShellNavigatorKey =
+    GlobalKey<NavigatorState>(debugLabel: 'parallaxShell');
+
+CustomTransitionPage<void> _slidePage({
+  required GoRouterState state,
+  required Widget child,
+}) {
+  const curve = Curves.easeInOutCubic;
+  return CustomTransitionPage<void>(
+    key: state.pageKey,
+    child: child,
+    transitionDuration: const Duration(milliseconds: 500),
+    reverseTransitionDuration: const Duration(milliseconds: 500),
+    transitionsBuilder: (context, animation, secondaryAnimation, child) {
+      // Incoming route: [animation] 0→1 slides/fades in from the left.
+      // Outgoing route (covered by a push): [secondaryAnimation] 0→1 slides/fades out to the right.
+      final enterSlide = Tween<Offset>(
+        begin: const Offset(-1.0, 0.0),
+        end: Offset.zero,
+      ).animate(CurvedAnimation(parent: animation, curve: curve));
+
+      final exitSlide = Tween<Offset>(
+        begin: Offset.zero,
+        end: const Offset(1.0, 0.0),
+      ).animate(CurvedAnimation(parent: secondaryAnimation, curve: curve));
+
+      final enterFade = CurvedAnimation(parent: animation, curve: curve);
+      final exitFade = Tween<double>(begin: 1.0, end: 0.0).animate(
+        CurvedAnimation(parent: secondaryAnimation, curve: curve),
+      );
+
+      return SlideTransition(
+        position: exitSlide,
+        child: SlideTransition(
+          position: enterSlide,
+          child: FadeTransition(
+            opacity: exitFade,
+            child: FadeTransition(opacity: enterFade, child: child),
+          ),
+        ),
+      );
+    },
+  );
+}
 
 final router = GoRouter(
   navigatorKey: navigatorKey,
   initialLocation: AppRoutes.quickPlay,
   routes: [
-    GoRoute(
-      path: '/',
-      redirect: (context, state) => AppRoutes.quickPlay,
-    ),
+    GoRoute(path: '/', redirect: (context, state) => AppRoutes.quickPlay),
     ShellRoute(
       navigatorKey: _parallaxShellNavigatorKey,
       builder: (context, state, child) => ParallaxShell(child: child),
       routes: [
         GoRoute(
           path: '/quickplay',
-          builder: (context, state) => const QuickPlayScreenWidget(),
+          pageBuilder: (context, state) =>
+              _slidePage(state: state, child: const QuickPlayScreenWidget()),
         ),
         GoRoute(
           path: '/collection',
@@ -52,25 +91,32 @@ final router = GoRouter(
               routes: [
                 GoRoute(
                   path: ':view',
-                  builder: (context, state) {
+                  pageBuilder: (context, state) {
                     final view = state.pathParameters['view'] ?? 'artists';
-                    return CollectionMusicScreen(view: view);
+                    return _slidePage(
+                      state: state,
+                      child: CollectionMusicScreen(view: view),
+                    );
                   },
                 ),
               ],
             ),
             GoRoute(
               path: ':library',
-              builder: (context, state) {
+              pageBuilder: (context, state) {
                 final library = state.pathParameters['library']!;
-                return CollectionLibraryScreen(library: library);
+                return _slidePage(
+                  state: state,
+                  child: CollectionLibraryScreen(library: library),
+                );
               },
             ),
           ],
         ),
         GoRoute(
           path: '/marketplace',
-          builder: (context, state) => const MarketplaceScreen(),
+          pageBuilder: (context, state) =>
+              _slidePage(state: state, child: const MarketplaceScreen()),
         ),
         GoRoute(
           path: '/social',
@@ -83,16 +129,20 @@ final router = GoRouter(
           routes: [
             GoRoute(
               path: ':tab',
-              builder: (context, state) {
+              pageBuilder: (context, state) {
                 final tab = state.pathParameters['tab'] ?? 'inbox';
-                return SocialScreen(tab: tab);
+                return _slidePage(
+                  state: state,
+                  child: SocialScreen(tab: tab),
+                );
               },
             ),
           ],
         ),
         GoRoute(
           path: '/settings',
-          builder: (context, state) => const SettingsScreen(),
+          pageBuilder: (context, state) =>
+              _slidePage(state: state, child: const SettingsScreen()),
         ),
       ],
     ),

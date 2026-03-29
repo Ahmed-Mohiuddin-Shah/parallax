@@ -25,14 +25,20 @@ class ParallaxShell extends StatelessWidget {
     }
 
     return Scaffold(
-      body: DecoratedBox(
-        decoration: isDark
-            ? const BoxDecoration(color: AppColors.quickPlayBackground)
-            : const BoxDecoration(color: AppColors.lightBackground),
-        child: DecoratedBox(
-          decoration: isDark
-              ? BoxDecoration(
-                  gradient: RadialGradient(
+      body: AnimatedContainer(
+        duration: const Duration(milliseconds: 180),
+        curve: Curves.easeInOut,
+        decoration: BoxDecoration(
+          color: isDark
+              ? AppColors.quickPlayBackground
+              : AppColors.lightBackground,
+        ),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 180),
+          curve: Curves.easeInOut,
+          decoration: BoxDecoration(
+            gradient: isDark
+                ? RadialGradient(
                     colors: [
                       AppColors.quickPlayFadedCenter,
                       AppColors.quickPlayBackground,
@@ -41,9 +47,9 @@ class ParallaxShell extends StatelessWidget {
                     center: Alignment.center,
                     radius: 1,
                     stops: const [0.0, 0.3, 1.0],
-                  ),
-                )
-              : const BoxDecoration(),
+                  )
+                : null,
+          ),
           child: Column(
             children: [
               ParallaxHeader(isDark: isDark),

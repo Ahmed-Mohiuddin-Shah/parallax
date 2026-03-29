@@ -5,7 +5,9 @@ import 'package:parallax/configs/constants/parallax_tokens.dart';
 
 /// MUSIC · VIDEOS · PICTURES · … under main nav (Collection area).
 class ParallaxCollectionSubNav extends StatelessWidget {
-  const ParallaxCollectionSubNav({super.key});
+  const ParallaxCollectionSubNav({super.key, required this.showMusicViewNav});
+
+  final bool showMusicViewNav;
 
   static const _libraries = [
     'music',
@@ -20,37 +22,45 @@ class ParallaxCollectionSubNav extends StatelessWidget {
     final path = GoRouterState.of(context).uri.path;
     final active = _libraryFromPath(path);
 
-    return Padding(
-      padding: const EdgeInsets.only(left: 44, top: 8),
-      child: Row(
-        children: _libraries.map((lib) {
-          final isActive = lib == active;
-          return Padding(
-            padding: const EdgeInsets.only(right: 14),
-            child: GestureDetector(
-              onTap: () {
-                if (lib == 'music') {
-                  context.go('/collection/music/artists');
-                } else {
-                  context.go('/collection/$lib');
-                }
-              },
-              child: Text(
-                lib.toUpperCase(),
-                style: TextStyle(
-                  fontSize: 11,
-                  fontWeight: isActive ? FontWeight.w600 : FontWeight.w300,
-                  color: isActive
-                      ? AppColors.textPrimaryLight
-                      : AppColors.textSecondaryLight,
-                  fontFamily: ParallaxTokens.fontFamily,
-                  letterSpacing: 0.6,
+    return Row(
+      children: [
+        Expanded(
+          child: Row(
+            children: _libraries.map((lib) {
+              final isActive = lib == active;
+              return Padding(
+                padding: const EdgeInsets.only(right: 14),
+                child: GestureDetector(
+                  onTap: () {
+                    if (lib == 'music') {
+                      context.go('/collection/music/artists');
+                    } else {
+                      context.go('/collection/$lib');
+                    }
+                  },
+                  child: Text(
+                    lib.toUpperCase(),
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: isActive ? FontWeight.w600 : FontWeight.w300,
+                      color: isActive
+                          ? AppColors.textPrimaryLight
+                          : AppColors.textSecondaryLight,
+                      fontFamily: ParallaxTokens.fontFamily,
+                      letterSpacing: 0.6,
+                    ),
+                  ),
                 ),
-              ),
-            ),
-          );
-        }).toList(),
-      ),
+              );
+            }).toList(),
+          ),
+        ),
+        Expanded(
+          child: (showMusicViewNav)
+              ? const _MusicViewNavRow()
+              : SizedBox.shrink(),
+        ),
+      ],
     );
   }
 
@@ -60,5 +70,43 @@ class ParallaxCollectionSubNav extends StatelessWidget {
       if (lib != 'music' && path.startsWith('/collection/$lib')) return lib;
     }
     return 'music';
+  }
+}
+
+class _MusicViewNavRow extends StatelessWidget {
+  const _MusicViewNavRow();
+
+  static const _views = ['artists', 'genres', 'albums', 'songs', 'playlists'];
+
+  @override
+  Widget build(BuildContext context) {
+    final loc = GoRouterState.of(context).uri.path;
+    final active = loc.split('/').length >= 4 ? loc.split('/').last : 'artists';
+
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      mainAxisAlignment: MainAxisAlignment.end,
+      children: _views.map((v) {
+        final isActive = active == v;
+        return Padding(
+          padding: const EdgeInsets.only(right: 12),
+          child: GestureDetector(
+            onTap: () => context.go('/collection/music/$v'),
+            child: Text(
+              v.toUpperCase(),
+              style: TextStyle(
+                fontSize: 11,
+                fontWeight: isActive ? FontWeight.w600 : FontWeight.w300,
+                color: isActive
+                    ? AppColors.textPrimaryLight
+                    : AppColors.textSecondaryLight,
+                fontFamily: ParallaxTokens.fontFamily,
+                letterSpacing: 0.5,
+              ),
+            ),
+          ),
+        );
+      }).toList(),
+    );
   }
 }
