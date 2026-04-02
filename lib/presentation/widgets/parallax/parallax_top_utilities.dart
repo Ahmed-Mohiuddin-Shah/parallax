@@ -17,9 +17,11 @@ class ParallaxTopUtilities extends StatelessWidget {
     final Size size = XUtils.getDimensions(context);
     return (showSearch)
         ? Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: size.width * 0.02,
-              vertical: size.height * 0.03,
+            padding: EdgeInsets.only(
+              top: size.height * 0.03,
+              bottom: size.height * 0.02,
+              right: size.width * 0.02,
+              left: size.width * 0.02,
             ),
             child: ParallaxSearchField(isDark: isDark),
           )

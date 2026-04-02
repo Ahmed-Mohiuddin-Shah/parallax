@@ -5,9 +5,14 @@ import 'package:parallax/configs/constants/parallax_tokens.dart';
 
 /// MUSIC · VIDEOS · PICTURES · … under main nav (Collection area).
 class ParallaxCollectionSubNav extends StatelessWidget {
-  const ParallaxCollectionSubNav({super.key, required this.showMusicViewNav});
+  const ParallaxCollectionSubNav({
+    super.key,
+    required this.showMusicViewNav,
+    required this.showCollectionSub,
+  });
 
   final bool showMusicViewNav;
+  final bool showCollectionSub;
 
   static const _libraries = [
     'music',
@@ -22,45 +27,53 @@ class ParallaxCollectionSubNav extends StatelessWidget {
     final path = GoRouterState.of(context).uri.path;
     final active = _libraryFromPath(path);
 
-    return Row(
-      children: [
-        Expanded(
-          child: Row(
-            children: _libraries.map((lib) {
-              final isActive = lib == active;
-              return Padding(
-                padding: const EdgeInsets.only(right: 14),
-                child: GestureDetector(
-                  onTap: () {
-                    if (lib == 'music') {
-                      context.go('/collection/music/artists');
-                    } else {
-                      context.go('/collection/$lib');
-                    }
-                  },
-                  child: Text(
-                    lib.toUpperCase(),
-                    style: TextStyle(
-                      fontSize: 11,
-                      fontWeight: isActive ? FontWeight.w600 : FontWeight.w300,
-                      color: isActive
-                          ? AppColors.textPrimaryLight
-                          : AppColors.textSecondaryLight,
-                      fontFamily: ParallaxTokens.fontFamily,
-                      letterSpacing: 0.6,
+    return AnimatedOpacity(
+      opacity: showCollectionSub ? 1.0 : 0.0,
+      duration: const Duration(milliseconds: 300),
+      curve: Curves.easeInOut,
+      child: Row(
+        children: [
+          Expanded(
+            child: Row(
+              children: _libraries.map((lib) {
+                final isActive = lib == active;
+                return Padding(
+                  padding: const EdgeInsets.only(right: 14),
+                  child: GestureDetector(
+                    onTap: () {
+                      if (!showCollectionSub) return;
+                      if (lib == 'music') {
+                        context.go('/collection/music/artists');
+                      } else {
+                        context.go('/collection/$lib');
+                      }
+                    },
+                    child: Text(
+                      lib.toUpperCase(),
+                      style: TextStyle(
+                        fontSize: 11,
+                        fontWeight: isActive
+                            ? FontWeight.w600
+                            : FontWeight.w300,
+                        color: isActive
+                            ? AppColors.textPrimaryLight
+                            : AppColors.textSecondaryLight,
+                        fontFamily: ParallaxTokens.fontFamily,
+                        letterSpacing: 0.6,
+                      ),
                     ),
                   ),
-                ),
-              );
-            }).toList(),
+                );
+              }).toList(),
+            ),
           ),
-        ),
-        Expanded(
-          child: (showMusicViewNav)
-              ? const _MusicViewNavRow()
-              : SizedBox.shrink(),
-        ),
-      ],
+          Expanded(
+            child: (showMusicViewNav)
+                ? _MusicViewNavRow(showMusicViewNav: showMusicViewNav)
+                : SizedBox.shrink(),
+          ),
+        ],
+      ),
     );
   }
 
@@ -74,7 +87,9 @@ class ParallaxCollectionSubNav extends StatelessWidget {
 }
 
 class _MusicViewNavRow extends StatelessWidget {
-  const _MusicViewNavRow();
+  const _MusicViewNavRow({required this.showMusicViewNav});
+
+  final bool showMusicViewNav;
 
   static const _views = ['artists', 'genres', 'albums', 'songs', 'playlists'];
 
@@ -91,7 +106,10 @@ class _MusicViewNavRow extends StatelessWidget {
         return Padding(
           padding: const EdgeInsets.only(right: 12),
           child: GestureDetector(
-            onTap: () => context.go('/collection/music/$v'),
+            onTap: () {
+              if (!showMusicViewNav) return;
+              context.go('/collection/music/$v');
+            },
             child: Text(
               v.toUpperCase(),
               style: TextStyle(

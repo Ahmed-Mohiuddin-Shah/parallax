@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:parallax/configs/constants/colors.dart';
-import 'package:parallax/configs/constants/parallax_tokens.dart';
 
 /// Thin vertical strip (Zune-style) at the left of the header row.
 class ParallaxGradientAccent extends StatelessWidget {

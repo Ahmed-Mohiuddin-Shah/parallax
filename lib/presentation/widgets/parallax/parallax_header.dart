@@ -138,7 +138,7 @@ class ParallaxHeader extends StatelessWidget {
               padding: EdgeInsets.only(top: size.height * 0.01),
               child: ParallaxGradientAccent(
                 width: size.width * 0.01,
-                height: size.height * 0.06,
+                height: size.height * 0.08,
               ),
             ),
             Expanded(
@@ -152,10 +152,10 @@ class ParallaxHeader extends StatelessWidget {
                       ParallaxTopUtilities(isDark: isDark, showSearch: true),
                     ],
                   ),
-                  if (showCollectionSub)
-                    ParallaxCollectionSubNav(
-                      showMusicViewNav: showMusicViewNav,
-                    ),
+                  ParallaxCollectionSubNav(
+                    showMusicViewNav: showMusicViewNav,
+                    showCollectionSub: showCollectionSub,
+                  ),
                   if (showSocialSub) const ParallaxSocialSubNav(),
                 ],
               ),
