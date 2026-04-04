@@ -188,7 +188,9 @@ class _QuickplayTilesPage extends StatelessWidget {
       child: Text(
         i == 0 ? '103.5 HD' : 'pin ${i + 1}',
         style: TextStyle(
-          color: i == 0 ? ParallaxTokens.accentPink : AppColors.mobileTextSecondary,
+          color: i == 0
+              ? ParallaxTokens.accentPink
+              : AppColors.mobileTextSecondary,
           fontSize: 12,
           fontWeight: FontWeight.w300,
           fontFamily: ParallaxTokens.fontFamily,
@@ -202,11 +204,7 @@ class _QuickplayTilesPage extends StatelessWidget {
 class _MenuPage extends StatelessWidget {
   static const _items = <({String label, String route})>[
     (label: 'music', route: AppRoutes.collectionDefault),
-    (label: 'videos', route: AppRoutes.stubVideos),
-    (label: 'pictures', route: AppRoutes.stubPictures),
-    (label: 'radio', route: AppRoutes.stubRadio),
     (label: 'marketplace', route: AppRoutes.marketplace),
-    (label: 'apps', route: AppRoutes.stubApps),
     (label: 'settings', route: AppRoutes.settings),
   ];
 
@@ -218,10 +216,8 @@ class _MenuPage extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(24, 24, 48, 24),
         physics: const BouncingScrollPhysics(),
         itemCount: _items.length,
-        separatorBuilder: (_, _) => const Divider(
-          height: 1,
-          color: AppColors.mobileDivider,
-        ),
+        separatorBuilder: (_, _) =>
+            const Divider(height: 1, color: AppColors.mobileDivider),
         itemBuilder: (context, i) {
           final item = _items[i];
           return InkWell(
