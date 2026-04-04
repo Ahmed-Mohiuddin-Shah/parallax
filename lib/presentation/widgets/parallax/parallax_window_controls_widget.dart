@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
-import 'package:parallax/configs/constants/colors.dart';
-import 'package:parallax/configs/constants/parallax_tokens.dart';
 import 'package:parallax/configs/utils/utils.dart';
+import 'package:parallax/configs/constants/colors.dart';
 
 class ParallaxWindowControlsWidget extends StatelessWidget {
   const ParallaxWindowControlsWidget({super.key});
