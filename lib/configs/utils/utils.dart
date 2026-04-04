@@ -6,6 +6,15 @@ import 'dart:ui' as ui;
 enum FontMetricType { ascender, descender }
 
 abstract class XUtils {
+  /// Max width (logical pixels) below which the compact/mobile shell is used.
+  static const double compactLayoutMaxWidth = 600;
+
+  /// Narrow window or portrait: use compact Zune-style shell and transitions.
+  static bool isCompactLayout(BuildContext context) {
+    final size = getDimensions(context);
+    return size.width < compactLayoutMaxWidth || size.height > size.width;
+  }
+
   static Size getDimensions(BuildContext context) {
     final MediaQueryData? mediaQueryData = MediaQuery.maybeOf(context);
     if (mediaQueryData == null) {

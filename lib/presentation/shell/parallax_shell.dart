@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:parallax/configs/constants/colors.dart';
 import 'package:parallax/configs/utils/utils.dart';
-import 'package:parallax/presentation/screens/mini_player_screen.dart';
+import 'package:parallax/presentation/shell/compact_parallax_shell.dart';
 import 'package:parallax/presentation/widgets/parallax/parallax_header.dart';
 import 'package:parallax/presentation/widgets/parallax/parallax_now_playing_bar.dart';
 
@@ -14,14 +14,10 @@ class ParallaxShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final path = GoRouterState.of(context).uri.path;
-    final Size size = XUtils.getDimensions(context);
     final isDark = path.startsWith('/quickplay');
 
-    final bool isMobile = size.width < 600;
-    final bool isPortrait = size.height > size.width;
-
-    if (isMobile || isPortrait) {
-      return MiniPlayerScreen();
+    if (XUtils.isCompactLayout(context)) {
+      return CompactParallaxShell(child: child);
     }
 
     return Scaffold(

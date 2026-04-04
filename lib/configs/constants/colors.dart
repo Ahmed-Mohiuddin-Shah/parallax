@@ -24,5 +24,11 @@ class AppColors {
 
   static const Color transparent = Colors.transparent;
 
+  /// Compact / Zune-style shell (black, light gray, white).
+  static const Color mobileBackground = Color(0xFF000000);
+  static const Color mobileSurface = Color(0xFF1A1A1A);
+  static const Color mobileTextSecondary = Color(0xFFB3B3B3);
+  static const Color mobileDivider = Color(0x33FFFFFF);
+
   AppColors._();
 }

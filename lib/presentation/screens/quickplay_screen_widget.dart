@@ -3,12 +3,17 @@ import 'package:parallax/configs/constants/parallax_tokens.dart';
 import 'package:parallax/configs/globals.dart';
 import 'package:parallax/configs/utils/utils.dart';
 import 'package:parallax/presentation/widgets/parallax/parallax_section_header.dart';
+import 'package:parallax/presentation/widgets/quickplay/compact_zune_quickplay.dart';
 
 class QuickPlayScreenWidget extends StatelessWidget {
   const QuickPlayScreenWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
+    if (XUtils.isCompactLayout(context)) {
+      return const CompactZuneQuickPlay();
+    }
+
     final Size size = XUtils.getDimensions(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.center,
