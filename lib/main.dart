@@ -1,16 +1,17 @@
 import 'package:parallax/configs/globals.dart';
-import 'package:parallax/features/vectr/application/vectr_cubits.dart';
-import 'package:parallax/features/vectr/data/vectr_api_client.dart';
+import 'package:parallax/core/api/parallax_api_client.dart';
+import 'package:parallax/core/auth/auth_cubit.dart';
+import 'package:parallax/core/auth/auth_repository.dart';
+import 'package:parallax/core/glass/glass_client.dart';
 import 'package:parallax/features/vectr/data/vectr_repositories.dart';
+import 'package:parallax/presentation/app_bootstrap.dart';
 import 'package:parallax/routes/router.dart';
 import 'package:parallax/configs/utils/logger.dart';
-// import 'package:acevision_app/db/isar_provider.dart';
-// import 'package:acevision_app/logic/dashboard/cubit/dashboard_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
-final _vectrApiClient = VectrApiClient();
+final _parallaxApiClient = ParallaxApiClient();
 
 void main() async {
   AppLogger.info('App initialization started', tag: 'Main');
@@ -21,9 +22,6 @@ void main() async {
     AppLogger.info('Loading environment variables', tag: 'Main');
     await dotenv.load(fileName: '.env');
     AppLogger.info('Environment variables loaded', tag: 'Main');
-
-    // AppLogger.info('Initializing Isar database', tag: 'Main');
-    // await initIsar();
 
     AppLogger.info('App initialization complete, starting app', tag: 'Main');
     runApp(const MainApp());
@@ -46,28 +44,44 @@ class MainApp extends StatelessWidget {
     AppGlobals.initializeDynamicTextSizes(context);
     return MultiRepositoryProvider(
       providers: [
-        RepositoryProvider<VectrApiClient>.value(value: _vectrApiClient),
+        RepositoryProvider<ParallaxApiClient>.value(value: _parallaxApiClient),
         RepositoryProvider<AuthRepository>(
-          create: (context) => AuthRepository(context.read<VectrApiClient>()),
+          create: (context) =>
+              AuthRepository(context.read<ParallaxApiClient>()),
         ),
+        RepositoryProvider<GlassClient>(create: (_) => GlassClient()),
         RepositoryProvider<CarsRepository>(
-          create: (context) => CarsRepository(context.read<VectrApiClient>()),
+          create: (context) => CarsRepository(
+            context.read<ParallaxApiClient>(),
+            context.read<AuthRepository>(),
+          ),
         ),
         RepositoryProvider<ExpensesRepository>(
-          create: (context) =>
-              ExpensesRepository(context.read<VectrApiClient>()),
+          create: (context) => ExpensesRepository(
+            context.read<ParallaxApiClient>(),
+            context.read<AuthRepository>(),
+          ),
         ),
         RepositoryProvider<AnalyticsRepository>(
           create: (context) =>
-              AnalyticsRepository(context.read<VectrApiClient>()),
+              AnalyticsRepository(context.read<ParallaxApiClient>()),
         ),
       ],
       child: BlocProvider(
-        create: (context) =>
-            AuthCubit(context.read<AuthRepository>())..restoreSession(),
-        child: MaterialApp.router(
-          routerConfig: router,
-          debugShowCheckedModeBanner: false,
+        create: (context) {
+          final authRepository = context.read<AuthRepository>();
+          final authCubit = AuthCubit(authRepository);
+          authRepository.onSessionCleared = authCubit.onUnauthorized;
+          _parallaxApiClient.onUnauthorized = () {
+            authRepository.clearSession(notify: true);
+          };
+          return authCubit;
+        },
+        child: AppBootstrap(
+          child: MaterialApp.router(
+            routerConfig: router,
+            debugShowCheckedModeBanner: false,
+          ),
         ),
       ),
     );

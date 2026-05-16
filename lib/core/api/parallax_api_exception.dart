@@ -1,5 +1,5 @@
-class VectrApiException implements Exception {
-  const VectrApiException({
+class ParallaxApiException implements Exception {
+  const ParallaxApiException({
     required this.statusCode,
     required this.message,
     this.details,
@@ -12,5 +12,5 @@ class VectrApiException implements Exception {
   bool get isUnauthorized => statusCode == 401;
 
   @override
-  String toString() => 'VectrApiException($statusCode): $message';
+  String toString() => 'ParallaxApiException($statusCode): $message';
 }

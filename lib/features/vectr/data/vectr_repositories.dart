@@ -1,63 +1,19 @@
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:path_provider/path_provider.dart';
-import 'package:parallax/features/vectr/data/vectr_api_client.dart';
+import 'package:parallax/core/api/parallax_api_client.dart';
+import 'package:parallax/core/api/parallax_api_exception.dart';
+import 'package:parallax/core/auth/auth_models.dart';
+import 'package:parallax/core/auth/auth_repository.dart';
 import 'package:parallax/features/vectr/data/vectr_models.dart';
 import 'package:parallax/routes/api_routes.dart';
-
-class AuthRepository {
-  AuthRepository(this._client, {FlutterSecureStorage? secureStorage})
-    : _secureStorage = secureStorage ?? const FlutterSecureStorage();
-
-  static const _accessTokenKey = 'vectr_access_token';
-
-  final VectrApiClient _client;
-  final FlutterSecureStorage _secureStorage;
-
-  Future<String?> restoreToken() async {
-    final token = await _secureStorage.read(key: _accessTokenKey);
-    _client.accessToken = token;
-    return token;
-  }
-
-  Future<VectrUser> register({
-    required String email,
-    required String password,
-  }) async {
-    final json = await _client.postJson(
-      ApiRoutes.authRegister,
-      authenticated: false,
-      body: {'email': email, 'password': password},
-    );
-    return VectrUser.fromJson(json! as Map<String, dynamic>);
-  }
-
-  Future<AuthToken> login({
-    required String email,
-    required String password,
-  }) async {
-    final json = await _client.postForm(
-      ApiRoutes.authLogin,
-      fields: {'username': email, 'password': password},
-    );
-    final token = AuthToken.fromJson(json! as Map<String, dynamic>);
-    _client.accessToken = token.accessToken;
-    await _secureStorage.write(key: _accessTokenKey, value: token.accessToken);
-    return token;
-  }
-
-  Future<void> logout() async {
-    _client.accessToken = null;
-    await _secureStorage.delete(key: _accessTokenKey);
-  }
-}
+import 'package:path_provider/path_provider.dart';
 
 class CarsRepository {
-  const CarsRepository(this._client);
+  CarsRepository(this._client, this._authRepository);
 
-  final VectrApiClient _client;
+  final ParallaxApiClient _client;
+  final AuthRepository _authRepository;
 
   Future<List<VectrCar>> listCars() async {
     final json = await _client.getJson(ApiRoutes.vectrCars);
@@ -92,17 +48,35 @@ class CarsRepository {
     return _client.delete('${ApiRoutes.vectrCars}/$carId');
   }
 
-  Future<String> uploadCover({
+  Future<CoverUploadResult> uploadCover({
     required String carId,
     required Uint8List bytes,
     required String filename,
+    bool isPublic = false,
   }) async {
     final json = await _client.uploadFile(
       '${ApiRoutes.vectrCars}/$carId/cover',
       bytes: bytes,
       filename: filename,
+      fields: {'is_public': isPublic.toString()},
     );
-    return (json! as Map<String, dynamic>)['cover_object_id'] as String;
+    final result = CoverUploadResult.fromJson(json! as Map<String, dynamic>);
+    if (result.prismContext != null) {
+      await _authRepository.updatePrismContext(result.prismContext!);
+    }
+    return result;
+  }
+
+  Future<Uint8List?> fetchCoverBytes(String carId) async {
+    try {
+      final downloaded = await _client.download(
+        '${ApiRoutes.vectrCars}/$carId/cover/download',
+      );
+      return downloaded.bytes;
+    } on ParallaxApiException catch (error) {
+      if (error.statusCode == 404) return null;
+      rethrow;
+    }
   }
 
   Future<String> downloadCover(String carId) async {
@@ -118,9 +92,10 @@ class CarsRepository {
 }
 
 class ExpensesRepository {
-  const ExpensesRepository(this._client);
+  ExpensesRepository(this._client, this._authRepository);
 
-  final VectrApiClient _client;
+  final ParallaxApiClient _client;
+  final AuthRepository _authRepository;
 
   Future<List<VectrExpense>> listExpenses([
     ExpenseFilters filters = const ExpenseFilters(),
@@ -163,17 +138,25 @@ class ExpensesRepository {
     return _client.delete('${ApiRoutes.vectrExpenses}/$expenseId');
   }
 
-  Future<VectrAttachment> uploadAttachment({
+  Future<AttachmentUploadResult> uploadAttachment({
     required String expenseId,
     required Uint8List bytes,
     required String filename,
+    bool isPublic = false,
   }) async {
     final json = await _client.uploadFile(
       '${ApiRoutes.vectrExpenses}/$expenseId/attachments',
       bytes: bytes,
       filename: filename,
+      fields: {'is_public': isPublic.toString()},
     );
-    return VectrAttachment.fromJson(json! as Map<String, dynamic>);
+    final result = AttachmentUploadResult.fromJson(
+      json! as Map<String, dynamic>,
+    );
+    if (result.prismContext != null) {
+      await _authRepository.updatePrismContext(result.prismContext!);
+    }
+    return result;
   }
 
   Future<String> downloadAttachment(VectrAttachment attachment) async {
@@ -191,7 +174,7 @@ class ExpensesRepository {
 class AnalyticsRepository {
   const AnalyticsRepository(this._client);
 
-  final VectrApiClient _client;
+  final ParallaxApiClient _client;
 
   Future<List<TotalPerCar>> totalsPerCar() async {
     final json = await _client.getJson(ApiRoutes.vectrAnalyticsTotalsPerCar);

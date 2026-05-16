@@ -3,21 +3,24 @@ import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
 import 'package:parallax/configs/env_config.dart';
-import 'package:parallax/features/vectr/data/vectr_api_exception.dart';
+import 'package:parallax/core/api/parallax_api_exception.dart';
 
-class DownloadedVectrFile {
-  const DownloadedVectrFile({required this.bytes, required this.headers});
+class DownloadedParallaxFile {
+  const DownloadedParallaxFile({required this.bytes, required this.headers});
 
   final Uint8List bytes;
   final Map<String, String> headers;
 }
 
-class VectrApiClient {
-  VectrApiClient({http.Client? httpClient})
+typedef UnauthorizedCallback = void Function();
+
+class ParallaxApiClient {
+  ParallaxApiClient({http.Client? httpClient})
     : _httpClient = httpClient ?? http.Client();
 
   final http.Client _httpClient;
   String? accessToken;
+  UnauthorizedCallback? onUnauthorized;
 
   Future<Object?> getJson(
     String path, {
@@ -84,9 +87,13 @@ class VectrApiClient {
     String path, {
     required Uint8List bytes,
     required String filename,
+    Map<String, String> fields = const {},
   }) async {
     final request = http.MultipartRequest('POST', _uri(path));
     request.headers.addAll(_headers(contentType: null));
+    for (final entry in fields.entries) {
+      request.fields[entry.key] = entry.value;
+    }
     request.files.add(
       http.MultipartFile.fromBytes('file', bytes, filename: filename),
     );
@@ -96,7 +103,7 @@ class VectrApiClient {
     return _handleResponse(response, expectedStatuses: const {200});
   }
 
-  Future<DownloadedVectrFile> download(String path, {String? range}) async {
+  Future<DownloadedParallaxFile> download(String path, {String? range}) async {
     final request = http.Request('GET', _uri(path));
     request.headers.addAll(_headers(contentType: null));
     if (range != null) {
@@ -109,7 +116,7 @@ class VectrApiClient {
       _throwResponseError(response.statusCode, utf8.decode(bytes));
     }
 
-    return DownloadedVectrFile(
+    return DownloadedParallaxFile(
       bytes: Uint8List.fromList(bytes),
       headers: response.headers,
     );
@@ -153,6 +160,10 @@ class VectrApiClient {
   }
 
   Never _throwResponseError(int statusCode, String body) {
+    if (statusCode == 401) {
+      onUnauthorized?.call();
+    }
+
     Object? details;
     var message = 'Request failed';
 
@@ -170,7 +181,7 @@ class VectrApiClient {
       }
     }
 
-    throw VectrApiException(
+    throw ParallaxApiException(
       statusCode: statusCode,
       message: message,
       details: details,

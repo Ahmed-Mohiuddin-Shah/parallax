@@ -6,6 +6,7 @@ abstract class ApiRoutes {
 
   static const String authRegister = '$auth/register';
   static const String authLogin = '$auth/login';
+  static const String authPrismRefresh = '$auth/prism/refresh';
 
   static const String vectrCars = '$vectr/cars';
   static const String vectrExpenses = '$vectr/expenses';

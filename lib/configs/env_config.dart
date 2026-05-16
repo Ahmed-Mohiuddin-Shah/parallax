@@ -17,6 +17,15 @@ class EnvConfig {
     return baseUrl;
   }
 
+  static String? get glassBaseUrl {
+    final currentFlavor = flavor;
+    final url = dotenv.env['${currentFlavor}_GLASS_BASE_URL'];
+    if (url == null || url.isEmpty) {
+      return null;
+    }
+    return url.endsWith('/') ? url.substring(0, url.length - 1) : url;
+  }
+
   static String get flavor {
     final flavor = dotenv.env['FLAVOR'];
     if (flavor == null || flavor.isEmpty) {

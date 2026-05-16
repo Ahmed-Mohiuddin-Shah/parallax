@@ -8,8 +8,10 @@ import 'package:go_router/go_router.dart';
 import 'package:parallax/configs/constants/colors.dart';
 import 'package:parallax/configs/constants/parallax_tokens.dart';
 import 'package:parallax/configs/utils/utils.dart';
+import 'package:parallax/core/auth/auth_cubit.dart';
 import 'package:parallax/features/vectr/application/vectr_cubits.dart';
 import 'package:parallax/features/vectr/data/vectr_models.dart';
+import 'package:parallax/features/vectr/data/vectr_repositories.dart';
 import 'package:parallax/routes/app_routes.dart';
 
 class SignInScreen extends StatelessWidget {
@@ -329,7 +331,7 @@ class AuthRequired extends StatelessWidget {
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    'VECTR syncs with the Parallax server and needs your account token.',
+                    'Sign in to access your Parallax account and VECTR data.',
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: isCompact
@@ -964,12 +966,15 @@ class _CarDetailBodyState extends State<_CarDetailBody> {
   }
 
   Future<void> _pickCover(BuildContext context, String carId) async {
+    final isPublic = await _confirmIsPublic(context);
+    if (!context.mounted || isPublic == null) return;
     final picked = await _pickFileBytes();
     if (!context.mounted || picked == null) return;
     await context.read<CarDetailCubit>().uploadCover(
       carId,
       picked.bytes,
       picked.filename,
+      isPublic: isPublic,
     );
   }
 
@@ -1106,12 +1111,15 @@ class _ExpenseDetailBodyState extends State<_ExpenseDetailBody> {
   }
 
   Future<void> _pickAttachment(BuildContext context, String expenseId) async {
+    final isPublic = await _confirmIsPublic(context);
+    if (!context.mounted || isPublic == null) return;
     final picked = await _pickFileBytes();
     if (!context.mounted || picked == null) return;
     await context.read<ExpenseDetailCubit>().uploadAttachment(
       expenseId,
       picked.bytes,
       picked.filename,
+      isPublic: isPublic,
     );
   }
 
@@ -1467,49 +1475,187 @@ class _CarTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final borderColor = isDark
+        ? AppColors.mobileDivider
+        : const Color(0xFFE4E4E4);
+    final surfaceColor = isDark ? AppColors.mobileSurface : Colors.white;
+    final textColor = isDark
+        ? AppColors.textPrimaryDark
+        : AppColors.textPrimaryLight;
+    final secondaryColor = isDark
+        ? AppColors.mobileTextSecondary
+        : AppColors.textSecondaryLight;
+
     return SizedBox(
       width: width,
-      child: InkWell(
-        onTap: onTap,
-        child: _PanelCard(
-          isDark: isDark,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                car.displayName,
-                style: TextStyle(
-                  color: isDark
-                      ? AppColors.textPrimaryDark
-                      : AppColors.textPrimaryLight,
-                  fontSize: 20,
-                  fontWeight: FontWeight.w300,
-                  fontFamily: ParallaxTokens.fontFamily,
+      child: Material(
+        color: surfaceColor,
+        child: InkWell(
+          onTap: onTap,
+          child: DecoratedBox(
+            decoration: BoxDecoration(border: Border.all(color: borderColor)),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _CarCoverPhoto(
+                  car: car,
+                  isDark: isDark,
+                  height: isDark ? 168 : 156,
                 ),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                '${car.plateNumber} · ${car.mileage} km',
-                style: TextStyle(
-                  color: isDark
-                      ? AppColors.mobileTextSecondary
-                      : AppColors.textSecondaryLight,
-                  fontFamily: ParallaxTokens.fontFamily,
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        car.displayName,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: textColor,
+                          fontSize: 18,
+                          fontWeight: FontWeight.w400,
+                          fontFamily: ParallaxTokens.fontFamily,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        '${car.plateNumber} · ${car.mileage} km',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: secondaryColor,
+                          fontSize: 12,
+                          fontFamily: ParallaxTokens.fontFamily,
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      Text(
+                        _formatMoney(car.purchasePrice),
+                        style: const TextStyle(
+                          color: AppColors.accentPink,
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600,
+                          fontFamily: ParallaxTokens.fontFamily,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-              const SizedBox(height: 12),
-              Text(
-                _formatMoney(car.purchasePrice),
-                style: const TextStyle(
-                  color: AppColors.accentPink,
-                  fontSize: 16,
-                  fontFamily: ParallaxTokens.fontFamily,
-                ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
+    );
+  }
+}
+
+class _CarCoverPhoto extends StatefulWidget {
+  const _CarCoverPhoto({
+    required this.car,
+    required this.isDark,
+    required this.height,
+  });
+
+  final VectrCar car;
+  final bool isDark;
+  final double height;
+
+  @override
+  State<_CarCoverPhoto> createState() => _CarCoverPhotoState();
+}
+
+class _CarCoverPhotoState extends State<_CarCoverPhoto> {
+  late final Future<Uint8List?> _coverFuture;
+
+  @override
+  void initState() {
+    super.initState();
+    _coverFuture = widget.car.coverObjectId == null
+        ? Future<Uint8List?>.value(null)
+        : context.read<CarsRepository>().fetchCoverBytes(widget.car.id);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: widget.height,
+      child: FutureBuilder<Uint8List?>(
+        future: _coverFuture,
+        builder: (context, snapshot) {
+          if (widget.car.coverObjectId == null) {
+            return _CarCoverPlaceholder(isDark: widget.isDark);
+          }
+
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return _CarCoverPlaceholder(
+              isDark: widget.isDark,
+              child: const Center(
+                child: SizedBox(
+                  width: 22,
+                  height: 22,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                ),
+              ),
+            );
+          }
+
+          final bytes = snapshot.data;
+          if (bytes == null || bytes.isEmpty) {
+            return _CarCoverPlaceholder(isDark: widget.isDark);
+          }
+
+          return Image.memory(
+            bytes,
+            fit: BoxFit.cover,
+            gaplessPlayback: true,
+            errorBuilder: (_, _, _) =>
+                _CarCoverPlaceholder(isDark: widget.isDark),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _CarCoverPlaceholder extends StatelessWidget {
+  const _CarCoverPlaceholder({required this.isDark, this.child});
+
+  final bool isDark;
+  final Widget? child;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: isDark
+              ? [
+                  AppColors.mobileSurface,
+                  const Color(0xFF252525),
+                  AppColors.mobileBackground,
+                ]
+              : [
+                  const Color(0xFFF7F7F7),
+                  const Color(0xFFEFEFEF),
+                  Colors.white,
+                ],
+        ),
+      ),
+      child:
+          child ??
+          Center(
+            child: Icon(
+              Icons.directions_car_filled_outlined,
+              size: 42,
+              color: isDark
+                  ? AppColors.mobileTextSecondary
+                  : AppColors.textSecondaryLight,
+            ),
+          ),
     );
   }
 }
@@ -2363,6 +2509,45 @@ class _PickedFile {
 
   final Uint8List bytes;
   final String filename;
+}
+
+Future<bool?> _confirmIsPublic(BuildContext context) async {
+  var isPublic = false;
+  final result = await showDialog<bool>(
+    context: context,
+    builder: (dialogContext) {
+      return StatefulBuilder(
+        builder: (context, setState) {
+          return AlertDialog(
+            shape: const RoundedRectangleBorder(
+              borderRadius: BorderRadius.zero,
+            ),
+            title: const Text('Upload options'),
+            content: SwitchListTile(
+              value: isPublic,
+              onChanged: (value) => setState(() => isPublic = value),
+              title: const Text('Make public'),
+              subtitle: const Text(
+                'Expose via the shared public PRISM for direct GLASS download.',
+              ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(dialogContext, false),
+                child: const Text('CANCEL'),
+              ),
+              TextButton(
+                onPressed: () => Navigator.pop(dialogContext, true),
+                child: const Text('CONTINUE'),
+              ),
+            ],
+          );
+        },
+      );
+    },
+  );
+  if (result != true) return null;
+  return isPublic;
 }
 
 Future<_PickedFile?> _pickFileBytes() async {

@@ -21,40 +21,6 @@ enum ExpenseCategory {
   }
 }
 
-class VectrUser {
-  const VectrUser({
-    required this.id,
-    required this.email,
-    required this.isAdmin,
-  });
-
-  final String id;
-  final String email;
-  final bool isAdmin;
-
-  factory VectrUser.fromJson(Map<String, dynamic> json) {
-    return VectrUser(
-      id: json['id'] as String,
-      email: json['email'] as String,
-      isAdmin: json['is_admin'] as bool? ?? false,
-    );
-  }
-}
-
-class AuthToken {
-  const AuthToken({required this.accessToken, required this.tokenType});
-
-  final String accessToken;
-  final String tokenType;
-
-  factory AuthToken.fromJson(Map<String, dynamic> json) {
-    return AuthToken(
-      accessToken: json['access_token'] as String,
-      tokenType: json['token_type'] as String? ?? 'bearer',
-    );
-  }
-}
-
 class VectrCar {
   const VectrCar({
     required this.id,

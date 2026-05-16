@@ -5,7 +5,7 @@ import 'package:parallax/configs/constants/colors.dart';
 import 'package:parallax/configs/constants/parallax_tokens.dart';
 import 'package:parallax/configs/globals.dart';
 import 'package:parallax/configs/utils/utils.dart';
-import 'package:parallax/features/vectr/application/vectr_cubits.dart';
+import 'package:parallax/core/auth/auth_cubit.dart';
 import 'package:parallax/presentation/widgets/parallax/parallax_collection_sub_nav.dart';
 import 'package:parallax/presentation/widgets/parallax/parallax_gradient_accent.dart';
 import 'package:parallax/presentation/widgets/parallax/parallax_logo_mark.dart';

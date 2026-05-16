@@ -1,108 +1,9 @@
 import 'dart:typed_data';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:parallax/features/vectr/data/vectr_api_exception.dart';
+import 'package:parallax/core/api/parallax_api_exception.dart';
 import 'package:parallax/features/vectr/data/vectr_models.dart';
 import 'package:parallax/features/vectr/data/vectr_repositories.dart';
-
-enum AuthStatus {
-  initial,
-  restoring,
-  unauthenticated,
-  authenticating,
-  authenticated,
-  failure,
-}
-
-class AuthState {
-  const AuthState({required this.status, this.email, this.errorMessage});
-
-  const AuthState.initial() : this(status: AuthStatus.initial);
-
-  final AuthStatus status;
-  final String? email;
-  final String? errorMessage;
-
-  bool get isAuthenticated => status == AuthStatus.authenticated;
-
-  AuthState copyWith({
-    AuthStatus? status,
-    String? email,
-    String? errorMessage,
-  }) {
-    return AuthState(
-      status: status ?? this.status,
-      email: email ?? this.email,
-      errorMessage: errorMessage,
-    );
-  }
-}
-
-class AuthCubit extends Cubit<AuthState> {
-  AuthCubit(this._repository) : super(const AuthState.initial());
-
-  final AuthRepository _repository;
-
-  Future<void> restoreSession() async {
-    emit(state.copyWith(status: AuthStatus.restoring));
-    try {
-      final token = await _repository.restoreToken();
-      emit(
-        state.copyWith(
-          status: token == null
-              ? AuthStatus.unauthenticated
-              : AuthStatus.authenticated,
-        ),
-      );
-    } catch (error) {
-      emit(
-        state.copyWith(
-          status: AuthStatus.unauthenticated,
-          errorMessage: _messageFor(error),
-        ),
-      );
-    }
-  }
-
-  Future<void> login({required String email, required String password}) async {
-    emit(state.copyWith(status: AuthStatus.authenticating));
-    try {
-      await _repository.login(email: email, password: password);
-      emit(AuthState(status: AuthStatus.authenticated, email: email));
-    } catch (error) {
-      emit(
-        state.copyWith(
-          status: AuthStatus.failure,
-          errorMessage: _messageFor(error),
-        ),
-      );
-    }
-  }
-
-  Future<void> register({
-    required String email,
-    required String password,
-  }) async {
-    emit(state.copyWith(status: AuthStatus.authenticating));
-    try {
-      await _repository.register(email: email, password: password);
-      await _repository.login(email: email, password: password);
-      emit(AuthState(status: AuthStatus.authenticated, email: email));
-    } catch (error) {
-      emit(
-        state.copyWith(
-          status: AuthStatus.failure,
-          errorMessage: _messageFor(error),
-        ),
-      );
-    }
-  }
-
-  Future<void> logout() async {
-    await _repository.logout();
-    emit(const AuthState(status: AuthStatus.unauthenticated));
-  }
-}
 
 enum VectrLoadStatus { initial, loading, loaded, failure }
 
@@ -285,12 +186,14 @@ class CarDetailCubit extends Cubit<CarDetailState> {
   Future<void> uploadCover(
     String carId,
     Uint8List bytes,
-    String filename,
-  ) async {
+    String filename, {
+    bool isPublic = false,
+  }) async {
     await _carsRepository.uploadCover(
       carId: carId,
       bytes: bytes,
       filename: filename,
+      isPublic: isPublic,
     );
     await load(carId);
   }
@@ -371,13 +274,16 @@ class ExpenseDetailCubit extends Cubit<ExpenseDetailState> {
   Future<void> uploadAttachment(
     String expenseId,
     Uint8List bytes,
-    String filename,
-  ) async {
-    final attachment = await _expensesRepository.uploadAttachment(
+    String filename, {
+    bool isPublic = false,
+  }) async {
+    final result = await _expensesRepository.uploadAttachment(
       expenseId: expenseId,
       bytes: bytes,
       filename: filename,
+      isPublic: isPublic,
     );
+    final attachment = VectrAttachment.fromJson(result.attachmentJson);
     emit(state.copyWith(lastAttachment: attachment));
   }
 
@@ -390,6 +296,6 @@ class ExpenseDetailCubit extends Cubit<ExpenseDetailState> {
 }
 
 String _messageFor(Object error) {
-  if (error is VectrApiException) return error.message;
+  if (error is ParallaxApiException) return error.message;
   return error.toString();
 }

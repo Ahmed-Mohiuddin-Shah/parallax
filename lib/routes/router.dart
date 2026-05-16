@@ -3,7 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nb_utils/nb_utils.dart' show navigatorKey;
 import 'package:parallax/configs/utils/utils.dart';
-import 'package:parallax/features/vectr/application/vectr_cubits.dart';
+import 'package:parallax/features/vectr/application/vectr_cubits.dart'
+    show CarDetailCubit, ExpenseDetailCubit, VectrDashboardCubit;
 import 'package:parallax/features/vectr/data/vectr_repositories.dart';
 import 'package:parallax/features/vectr/presentation/vectr_screens.dart';
 import 'package:parallax/presentation/screens/collection_library_screen.dart';
