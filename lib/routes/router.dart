@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nb_utils/nb_utils.dart' show navigatorKey;
 import 'package:parallax/configs/utils/utils.dart';
+import 'package:parallax/features/vectr/application/vectr_cubits.dart';
+import 'package:parallax/features/vectr/data/vectr_repositories.dart';
+import 'package:parallax/features/vectr/presentation/vectr_screens.dart';
 import 'package:parallax/presentation/screens/collection_library_screen.dart';
 import 'package:parallax/presentation/screens/collection_music_screen.dart';
 import 'package:parallax/presentation/screens/marketplace_screen.dart';
@@ -41,9 +45,10 @@ CustomTransitionPage<void> _slidePage({
       ).animate(CurvedAnimation(parent: secondaryAnimation, curve: curve));
 
       final enterFade = CurvedAnimation(parent: animation, curve: curve);
-      final exitFade = Tween<double>(begin: 1.0, end: 0.0).animate(
-        CurvedAnimation(parent: secondaryAnimation, curve: curve),
-      );
+      final exitFade = Tween<double>(
+        begin: 1.0,
+        end: 0.0,
+      ).animate(CurvedAnimation(parent: secondaryAnimation, curve: curve));
 
       return SlideTransition(
         position: exitSlide,
@@ -59,8 +64,6 @@ CustomTransitionPage<void> _slidePage({
   );
 }
 
-/// Compact shell routes: rise from below + fade + slight scale (380ms, [Curves.easeOutCubic]).
-/// Distinct from desktop [_slidePage] (horizontal slide + fade, 500ms).
 CustomTransitionPage<void> _compactPage({
   required GoRouterState state,
   required Widget child,
@@ -83,14 +86,16 @@ CustomTransitionPage<void> _compactPage({
         end: const Offset(0.0, -0.06),
       ).animate(CurvedAnimation(parent: secondaryAnimation, curve: curve));
 
-      final enterScale = Tween<double>(begin: 0.94, end: 1.0).animate(
-        CurvedAnimation(parent: animation, curve: curve),
-      );
+      final enterScale = Tween<double>(
+        begin: 0.94,
+        end: 1.0,
+      ).animate(CurvedAnimation(parent: animation, curve: curve));
 
       final enterFade = CurvedAnimation(parent: animation, curve: curve);
-      final exitFade = Tween<double>(begin: 1.0, end: 0.0).animate(
-        CurvedAnimation(parent: secondaryAnimation, curve: curve),
-      );
+      final exitFade = Tween<double>(
+        begin: 1.0,
+        end: 0.0,
+      ).animate(CurvedAnimation(parent: secondaryAnimation, curve: curve));
 
       return SlideTransition(
         position: exitSlide,
@@ -100,10 +105,7 @@ CustomTransitionPage<void> _compactPage({
             position: enterSlide,
             child: FadeTransition(
               opacity: enterFade,
-              child: ScaleTransition(
-                scale: enterScale,
-                child: child,
-              ),
+              child: ScaleTransition(scale: enterScale, child: child),
             ),
           ),
         ),
@@ -132,12 +134,19 @@ final router = GoRouter(
       builder: (context, state, child) => ParallaxShell(child: child),
       routes: [
         GoRoute(
+          path: '/signin',
+          pageBuilder: (context, state) =>
+              _shellPage(context, state, const SignInScreen()),
+        ),
+        GoRoute(
+          path: '/register',
+          pageBuilder: (context, state) =>
+              _shellPage(context, state, const RegisterScreen()),
+        ),
+        GoRoute(
           path: '/quickplay',
-          pageBuilder: (context, state) => _shellPage(
-            context,
-            state,
-            const QuickPlayScreenWidget(),
-          ),
+          pageBuilder: (context, state) =>
+              _shellPage(context, state, const QuickPlayScreenWidget()),
         ),
         GoRoute(
           path: '/collection',
@@ -185,11 +194,8 @@ final router = GoRouter(
         ),
         GoRoute(
           path: '/marketplace',
-          pageBuilder: (context, state) => _shellPage(
-            context,
-            state,
-            const MarketplaceScreen(),
-          ),
+          pageBuilder: (context, state) =>
+              _shellPage(context, state, const MarketplaceScreen()),
         ),
         GoRoute(
           path: '/social',
@@ -204,22 +210,64 @@ final router = GoRouter(
               path: ':tab',
               pageBuilder: (context, state) {
                 final tab = state.pathParameters['tab'] ?? 'inbox';
-                return _shellPage(
-                  context,
-                  state,
-                  SocialScreen(tab: tab),
-                );
+                return _shellPage(context, state, SocialScreen(tab: tab));
               },
             ),
           ],
         ),
         GoRoute(
           path: '/settings',
+          pageBuilder: (context, state) =>
+              _shellPage(context, state, const SettingsScreen()),
+        ),
+        GoRoute(
+          path: '/vectr',
           pageBuilder: (context, state) => _shellPage(
             context,
             state,
-            const SettingsScreen(),
+            BlocProvider(
+              create: (context) => VectrDashboardCubit(
+                carsRepository: context.read<CarsRepository>(),
+                expensesRepository: context.read<ExpensesRepository>(),
+                analyticsRepository: context.read<AnalyticsRepository>(),
+              ),
+              child: const VectrDashboardScreen(),
+            ),
           ),
+          routes: [
+            GoRoute(
+              path: 'cars/:carId',
+              pageBuilder: (context, state) {
+                final carId = state.pathParameters['carId']!;
+                return _shellPage(
+                  context,
+                  state,
+                  BlocProvider(
+                    create: (context) => CarDetailCubit(
+                      carsRepository: context.read<CarsRepository>(),
+                      expensesRepository: context.read<ExpensesRepository>(),
+                    ),
+                    child: VectrCarDetailScreen(carId: carId),
+                  ),
+                );
+              },
+            ),
+            GoRoute(
+              path: 'expenses/:expenseId',
+              pageBuilder: (context, state) {
+                final expenseId = state.pathParameters['expenseId']!;
+                return _shellPage(
+                  context,
+                  state,
+                  BlocProvider(
+                    create: (context) =>
+                        ExpenseDetailCubit(context.read<ExpensesRepository>()),
+                    child: VectrExpenseDetailScreen(expenseId: expenseId),
+                  ),
+                );
+              },
+            ),
+          ],
         ),
         GoRoute(
           path: '/stub/:id',

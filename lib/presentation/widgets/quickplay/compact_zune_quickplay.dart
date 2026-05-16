@@ -205,6 +205,7 @@ class _MenuPage extends StatelessWidget {
   static const _items = <({String label, String route})>[
     (label: 'music', route: AppRoutes.collectionDefault),
     (label: 'marketplace', route: AppRoutes.marketplace),
+    (label: 'vectr', route: AppRoutes.vectr),
     (label: 'settings', route: AppRoutes.settings),
   ];
 

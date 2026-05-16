@@ -10,7 +10,7 @@ abstract final class ParallaxTokens {
   static const String fontFamily = 'Segoe UI';
   static const String fontFamilyItalic = 'Segoe UI Italic';
 
-  static TextTheme _applyFont(TextTheme t) {
+  static TextTheme applyFont(TextTheme t) {
     return t.copyWith(
       displayLarge: t.displayLarge?.copyWith(fontFamily: fontFamily),
       displayMedium: t.displayMedium?.copyWith(fontFamily: fontFamily),

@@ -17,6 +17,11 @@ class CompactParallaxShell extends StatelessWidget {
     if (path.startsWith('/marketplace')) return 'marketplace';
     if (path.startsWith('/social')) return 'social';
     if (path.startsWith('/settings')) return 'settings';
+    if (path.startsWith('/signin')) return 'sign in';
+    if (path.startsWith('/register')) return 'register';
+    if (path.startsWith('/vectr/cars')) return 'car';
+    if (path.startsWith('/vectr/expenses')) return 'expense';
+    if (path.startsWith('/vectr')) return 'vectr';
     if (path.startsWith('/stub/')) {
       final parts = path.split('/').where((s) => s.isNotEmpty).toList();
       if (parts.length >= 2 && parts[0] == 'stub') return parts[1];

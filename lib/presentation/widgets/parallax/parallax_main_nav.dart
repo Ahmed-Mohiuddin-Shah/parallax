@@ -17,6 +17,7 @@ class ParallaxMainNav extends StatelessWidget {
     ('collection', AppRoutes.collectionDefault),
     ('marketplace', AppRoutes.marketplace),
     ('social', AppRoutes.socialDefault),
+    ('vectr', AppRoutes.vectr),
   ];
 
   @override
@@ -92,6 +93,7 @@ class ParallaxMainNav extends StatelessWidget {
     if (path.startsWith('/collection')) return 'collection';
     if (path.startsWith('/marketplace')) return 'marketplace';
     if (path.startsWith('/social')) return 'social';
+    if (path.startsWith('/vectr')) return 'vectr';
     if (path.startsWith('/settings')) return '';
     return 'quickplay';
   }

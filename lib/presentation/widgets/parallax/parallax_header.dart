@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:parallax/configs/constants/colors.dart';
 import 'package:parallax/configs/constants/parallax_tokens.dart';
 import 'package:parallax/configs/globals.dart';
 import 'package:parallax/configs/utils/utils.dart';
+import 'package:parallax/features/vectr/application/vectr_cubits.dart';
 import 'package:parallax/presentation/widgets/parallax/parallax_collection_sub_nav.dart';
 import 'package:parallax/presentation/widgets/parallax/parallax_gradient_accent.dart';
 import 'package:parallax/presentation/widgets/parallax/parallax_logo_mark.dart';
@@ -24,6 +26,9 @@ class ParallaxHeader extends StatelessWidget {
     final showCollectionSub = path.startsWith('/collection');
     final showSocialSub = path.startsWith('/social');
     final showMusicViewNav = path.startsWith('/collection/music/');
+    final isAuthenticated = context.select<AuthCubit, bool>(
+      (cubit) => cubit.state.isAuthenticated,
+    );
 
     final Size size = XUtils.getDimensions(context);
     final padding = XUtils.getSafeAreaPadding(context);
@@ -90,32 +95,39 @@ class ParallaxHeader extends StatelessWidget {
               children: [
                 Padding(
                   padding: EdgeInsetsGeometry.only(top: padding.top),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    mainAxisSize: MainAxisSize.max,
-                    children: [
-                      Text(
-                        'SIGN IN',
-                        style: TextStyle(
-                          fontSize: AppGlobals.dts.fs14,
-                          fontWeight: FontWeight.w600,
-                          color: isDark
-                              ? AppColors.textPrimaryDark
-                              : AppColors.textPrimaryLight,
-                          fontFamily: ParallaxTokens.fontFamily,
-                          letterSpacing: 0.5,
+                  child: GestureDetector(
+                    onTap: () => context.go(
+                      isAuthenticated ? AppRoutes.vectr : AppRoutes.signIn,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      mainAxisSize: MainAxisSize.max,
+                      children: [
+                        Text(
+                          isAuthenticated ? 'VECTR' : 'SIGN IN',
+                          style: TextStyle(
+                            fontSize: AppGlobals.dts.fs14,
+                            fontWeight: FontWeight.w600,
+                            color: isDark
+                                ? AppColors.textPrimaryDark
+                                : AppColors.textPrimaryLight,
+                            fontFamily: ParallaxTokens.fontFamily,
+                            letterSpacing: 0.5,
+                          ),
                         ),
-                      ),
-                      Text(
-                        'CREATE NEW ACCOUNT',
-                        style: TextStyle(
-                          fontSize: AppGlobals.dts.fs10,
-                          color: AppColors.textSecondaryLight,
-                          fontFamily: ParallaxTokens.fontFamily,
+                        Text(
+                          isAuthenticated
+                              ? 'ACCOUNT ACTIVE'
+                              : 'CREATE NEW ACCOUNT',
+                          style: TextStyle(
+                            fontSize: AppGlobals.dts.fs10,
+                            color: AppColors.textSecondaryLight,
+                            fontFamily: ParallaxTokens.fontFamily,
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
                 ParallaxLogoMark(

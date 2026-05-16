@@ -1,11 +1,16 @@
 import 'package:parallax/configs/globals.dart';
+import 'package:parallax/features/vectr/application/vectr_cubits.dart';
+import 'package:parallax/features/vectr/data/vectr_api_client.dart';
+import 'package:parallax/features/vectr/data/vectr_repositories.dart';
 import 'package:parallax/routes/router.dart';
 import 'package:parallax/configs/utils/logger.dart';
 // import 'package:acevision_app/db/isar_provider.dart';
 // import 'package:acevision_app/logic/dashboard/cubit/dashboard_cubit.dart';
 import 'package:flutter/material.dart';
-// import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+
+final _vectrApiClient = VectrApiClient();
 
 void main() async {
   AppLogger.info('App initialization started', tag: 'Main');
@@ -39,19 +44,32 @@ class MainApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     AppGlobals.initializeDynamicTextSizes(context);
-    // return MultiBlocProvider(
-    //   providers: [
-    // BlocProvider(create: (_) => SplashCubit()),
-    // BlocProvider(create: (_) => VideoPlayerCubit()),
-    // BlocProvider(create: (_) => UploadCubit()),
-    // BlocProvider(create: (_) => DashboardCubit(TaskRepository())),
-    // BlocProvider(create: (_) => SpeedAnalyticsCubit(TaskRepository())),
-    // ],
-    // child: MaterialApp.router(
-    return MaterialApp.router(
-      routerConfig: router,
-      debugShowCheckedModeBanner: false,
-      // ),
+    return MultiRepositoryProvider(
+      providers: [
+        RepositoryProvider<VectrApiClient>.value(value: _vectrApiClient),
+        RepositoryProvider<AuthRepository>(
+          create: (context) => AuthRepository(context.read<VectrApiClient>()),
+        ),
+        RepositoryProvider<CarsRepository>(
+          create: (context) => CarsRepository(context.read<VectrApiClient>()),
+        ),
+        RepositoryProvider<ExpensesRepository>(
+          create: (context) =>
+              ExpensesRepository(context.read<VectrApiClient>()),
+        ),
+        RepositoryProvider<AnalyticsRepository>(
+          create: (context) =>
+              AnalyticsRepository(context.read<VectrApiClient>()),
+        ),
+      ],
+      child: BlocProvider(
+        create: (context) =>
+            AuthCubit(context.read<AuthRepository>())..restoreSession(),
+        child: MaterialApp.router(
+          routerConfig: router,
+          debugShowCheckedModeBanner: false,
+        ),
+      ),
     );
   }
 }
